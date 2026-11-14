@@ -405,7 +405,7 @@ that can exclude failed root candidates for the round); [`ajreynol:ai-quantOpt-1
 (candidate caching per pattern arity); [`ajreynol:emExp`](https://github.com/ajreynol/cvc5/tree/emExp) (2025, records the context
 level at which each term entered the database); [`ajreynol:emStratify`](https://github.com/ajreynol/cvc5/tree/emStratify) (2023,
 `--e-matching-stratify-ieval`); [`ajreynol:emFailMasks`](https://github.com/ajreynol/cvc5/tree/emFailMasks) (2022,
-`--inst-track-fail-masks`); [`ajreynol:fixEm`](https://github.com/ajreynol/cvc5/tree/fixEm) (merged). None of the branch-only incremental
+`--inst-track-fail-masks`); `ajreynol:fixEm` (merged). None of the branch-only incremental
 matchers above was found on pinned `main`; the `fixEm` repair was.
 
 **Elsewhere `(code)`.** z3 `smt/mam.cpp`: triggers compile into code trees
@@ -851,7 +851,7 @@ questions.
 Enumerative runs at `QEFFORT_LAST_CALL` only when everything else is
 saturated.
 
-**Tried.** [`ajreynol:enumInstOpts`](https://github.com/ajreynol/cvc5/tree/enumInstOpts) (2022, merged: the `--enum-inst*` family);
+**Tried.** `ajreynol:enumInstOpts` (2022, merged: the `--enum-inst*` family);
 [`ajreynol:mbqiEnumChoice`](https://github.com/ajreynol/cvc5/tree/mbqiEnumChoice), [`ajreynol:mbqiEnumChoice2`](https://github.com/ajreynol/cvc5/tree/mbqiEnumChoice2) (2025, mostly merged: choice grammars
 for fast enumeration in MBQI), [`ajreynol:mbqiHoDev`](https://github.com/ajreynol/cvc5/tree/mbqiHoDev) (2024); [`ajreynol:fmfCollectModelValue`](https://github.com/ajreynol/cvc5/tree/fmfCollectModelValue)
 (2025); [`ajreynol:quantVirtualModel`](https://github.com/ajreynol/cvc5/tree/quantVirtualModel) (2019, `--quant-vmodel`). Nothing about turning
@@ -1367,8 +1367,8 @@ tautology clauses; per-user-level activation literals instead of deletion on
 pop; no `--cadical-*` tuning options exist; `kissat` is only a bit-blasting
 backend.
 
-**Tried.** [`ajreynol:cadicalDefault`](https://github.com/ajreynol/cvc5/tree/cadicalDefault) (2026-08, merged: CaDiCaL the common default,
-MiniSat kept for incremental); [`ajreynol:cadicalPortfolio`](https://github.com/ajreynol/cvc5/tree/cadicalPortfolio) (2026, unmerged);
+**Tried.** `ajreynol:cadicalDefault` (2026-08, merged: CaDiCaL the common default,
+MiniSat kept for incremental); `ajreynol:cadicalPortfolio` (2026; upstream PR [#12725](https://github.com/cvc5/cvc5/pull/12725) closed unmerged, branch deleted by 2026-11-14);
 [`ajreynol:alfCadical`](https://github.com/ajreynol/cvc5/tree/alfCadical) (SAT proofs). Nothing on restart or phase policy under
 instantiation.
 
@@ -1405,18 +1405,14 @@ select MiniSat. Classify its 55 rescues and its 116 at-least-2× regressions
 before designing a narrower SAT-policy experiment.
 
 **Proposals.** This direction's own; a proposal is listed here and in no
-other direction. Columns and rules: [Proposals](#proposals). **The one branch
-here cannot move this set**: a 2026-09-23 reading of
-[`ajreynol:cadicalPortfolio`](../../../docs/active-dev-branches.md#cadicalPortfolio)
-shows it makes CaDiCaL the `--sat-solver` default only for logics that are
-*not* quantified and not strings, so on `quant-07-25` it is inert by
-construction. Run it to confirm the no-op if you like, but R13 needs a
-different proposal — restart and phase policy under instantiation, which
-nothing on the fork touches.
-
-| proposal | run as | ± solved on `quant-07-25` |
-| --- | --- | ---: |
-| [`ajreynol:cadicalPortfolio`](../../../docs/active-dev-branches.md#cadicalPortfolio) | *(none — the branch changes behaviour directly)* | ⚪ **+4 / −7**, net **−3**, inside noise ([ledger](ledger/2026-09-24-branch-sweep.md)) |
+other direction. Columns and rules: [Proposals](#proposals). **R13 has no proposal.**
+Its one branch, `ajreynol:cadicalPortfolio`, made CaDiCaL the `--sat-solver`
+default only for logics that are *not* quantified and not strings, so it was
+inert on `quant-07-25` by construction; it measured ⚪ +4 / −7, inside noise
+([ledger](ledger/2026-09-24-branch-sweep.md)). Its upstream PR was closed
+unmerged and the branch was deleted from the fork by 2026-11-14, which retires
+the row. R13 needs a different proposal — restart and phase policy under
+instantiation, which nothing on the fork touches.
 
 ## R29 — Deep restarts: throw the search away, keep what it proved
 
@@ -2016,7 +2012,7 @@ require a quantifier-free logic], `--ext-rew-prep` [`off`], `--sort-inference`
 `smt/process_assertions.cpp`; `non-clausal-simp` runs inside
 `simplifyAssertions` under `batch`.
 
-**Tried.** [`ajreynol:lazyDistinct`](https://github.com/ajreynol/cvc5/tree/lazyDistinct) → [`ajreynol:distinctExt`](https://github.com/ajreynol/cvc5/tree/distinctExt) (2025, merged), [`ajreynol:distinctElim`](https://github.com/ajreynol/cvc5/tree/distinctElim)
+**Tried.** [`ajreynol:lazyDistinct`](https://github.com/ajreynol/cvc5/tree/lazyDistinct) → [`ajreynol:distinctExt`](https://github.com/ajreynol/cvc5/tree/distinctExt) (2025, merged), `ajreynol:distinctElim`
 (2026, merged, the threshold option), [`ajreynol:ufEagerDistinct`](https://github.com/ajreynol/cvc5/tree/ufEagerDistinct) (2026,
 `--uf-eager-distinct`, unmerged), [`ajreynol:lazyDistinctSlv-pf`](https://github.com/ajreynol/cvc5/tree/lazyDistinctSlv-pf) (proofs);
 [`ajreynol:simplifyRecFun`](https://github.com/ajreynol/cvc5/tree/simplifyRecFun) (2026, `--simplify-rec-fun`); [`ajreynol:eagerElimDefs`](https://github.com/ajreynol/cvc5/tree/eagerElimDefs) (2024,
@@ -2196,7 +2192,7 @@ forever), so on long runs it converges to `all`.
 once before answering unknown, "only if at least one new term was added to
 the term database"; `--register-quant-body-terms` [`false`].
 
-**Tried.** [`ajreynol:verusDev`](https://github.com/ajreynol/cvc5/tree/verusDev), [`ajreynol:lastCallRecheck`](https://github.com/ajreynol/cvc5/tree/lastCallRecheck) (2026-02, merged); [`ajreynol:tdbRelevant`](https://github.com/ajreynol/cvc5/tree/tdbRelevant)
+**Tried.** [`ajreynol:verusDev`](https://github.com/ajreynol/cvc5/tree/verusDev), `ajreynol:lastCallRecheck` (2026-02, merged); [`ajreynol:tdbRelevant`](https://github.com/ajreynol/cvc5/tree/tdbRelevant)
 (2024, enable `relevant` by default; superseded); [`ajreynol:cdRlvTerms`](https://github.com/ajreynol/cvc5/tree/cdRlvTerms) (2024,
 context-dependent relevance via the master engine → [`ajreynol:trackSkip`](https://github.com/ajreynol/cvc5/tree/trackSkip), likely
 merged); [`ajreynol:rlvTermSimplify`](https://github.com/ajreynol/cvc5/tree/rlvTermSimplify), [`ajreynol:tdbLLOpts`](https://github.com/ajreynol/cvc5/tree/tdbLLOpts) (2024); [`ajreynol:tdbDev1107`](https://github.com/ajreynol/cvc5/tree/tdbDev1107), [`ajreynol:tdbOpt1108`](https://github.com/ajreynol/cvc5/tree/tdbOpt1108)
