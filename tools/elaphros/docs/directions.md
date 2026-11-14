@@ -271,11 +271,27 @@ Broaden only when exclusive expansions avoided exceed traversal/allocation
 costs. A smaller final DAG with unchanged temporary work weakens the expected
 production gain.
 
+**Newer branches, read 2026-11-14** at the tips the shared list names.
+[`ajreynol:preferNoTrust`](../../../docs/active-dev-branches.md#preferNoTrust) changes what `--proof-pp-merge` keeps: when two subproofs
+in a scope prove the same fact, the one without `TRUST` or
+`TRUST_THEORY_REWRITE` steps wins, so a cached proof that would need
+reconstruction can be replaced. Two branches remove the same redundancy, lemma
+assumptions already settled by top-level units, at different points.
+[`ajreynol:pf-ppUnitRm`](../../../docs/active-dev-branches.md#pf-ppUnitRm) substitutes the units into the lemma's proof while
+postprocessing the propositional proof (`--proof-pp-lemma-units`, default true).
+[`ajreynol:lemmaUnitTrimmer`](../../../docs/active-dev-branches.md#lemmaUnitTrimmer) drops those antecedents before the lemma reaches the SAT
+solver (`--lemma-trim-units`, default true). Because it changes the clauses the
+solver sees, a comparison has to separate that change in the search from the
+smaller proof, as [E12](#e12-proof-induced-search-changes) asks.
+
 **Proposals.** This direction's own; a proposal is listed here and in no
 other direction. Columns and rules: [Proposals](#proposals).
 
 | proposal | run as | ± solved on the corpus |
 | --- | --- | ---: |
+| [`ajreynol:lemmaUnitTrimmer`](../../../docs/active-dev-branches.md#lemmaUnitTrimmer) | *(none — the branch changes behaviour directly)* | — |
+| [`ajreynol:pf-ppUnitRm`](../../../docs/active-dev-branches.md#pf-ppUnitRm) | *(none — the branch changes behaviour directly)* | — |
+| [`ajreynol:preferNoTrust`](../../../docs/active-dev-branches.md#preferNoTrust) | *(none — the branch changes behaviour directly)* | — |
 | [`ajreynol:cpcDevChainMRes`](../../../docs/active-dev-branches.md#cpcDevChainMRes) | *(none — the branch changes behaviour directly)* | — |
 | [`ajreynol:pfTrustId`](../../../docs/active-dev-branches.md#pfTrustId) | *(none — the branch changes behaviour directly)* | — |
 

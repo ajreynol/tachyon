@@ -312,6 +312,19 @@ clause-lifetime, and memory. The notes report that eager attempts drowned
 without deletion, but `--inst-local` is not deletion (R9); a genuine lifetime
 experiment must follow if the eager signal is positive.
 
+**Newer branches, read 2026-11-14** at the tips the shared list names, from
+their option declarations and in-tree READMEs. [`ajreynol:eagerInst-z3-3`](../../../docs/active-dev-branches.md#eagerInst-z3-3) ports Z3's
+E-matching core, relevancy propagation and instance queue into
+`src/theory/quantifiers/eager/` as the first module of the quantifiers engine,
+behind `--eager-e-matching` (default off). It keeps a shadow E-graph and a
+Boolean mirror of the SAT assignment, sends instances only as lemmas, and drops
+instances whose cost exceeds `--eager-e-matching-threshold` (default 100,
+following Z3's `qi.cost`) unless their body is false. [`ajreynol:eagerInst-z3-1`](../../../docs/active-dev-branches.md#eagerInst-z3-1) is
+the earlier, wider design from the same history: `--z3` ports Z3's whole SMT
+core under `src/z3/`, with `--z3-prop-engine` and `--z3-theory-engine` choosing
+how much of cvc5's search it replaces. It stopped on 2026-10-16, where the
+narrower branch diverged.
+
 **Proposals.** This direction's own; a proposal is listed here and in no
 other direction. Columns and rules: [Proposals](#proposals).
 
@@ -321,6 +334,8 @@ The chain rows vary depth first, then bound the added instances at depth
 | proposal | run as | ± solved on `quant-07-25` |
 | --- | --- | ---: |
 | `--inst-when`, `full-last-call` → `full` | `--inst-when=full` | 🔴 **+38 / −170**, net **−132** ([ledger](ledger/2026-09-25-option-sweep-one-reference.md)) |
+| [`ajreynol:eagerInst-z3-3`](../../../docs/active-dev-branches.md#eagerInst-z3-3) | `--eager-e-matching` |  |
+| [`ajreynol:eagerInst-z3-1`](../../../docs/active-dev-branches.md#eagerInst-z3-1) | `--z3` |  |
 | [`ajreynol:ai-heuresis-r1-claude`](../../../docs/active-dev-branches.md#ai-heuresis-r1-claude) | `--inst-chain` | 🔴 **+38 / −101**, net **−63** ([ledger](ledger/2026-09-28-ai-heuresis-branch-sweep.md)) |
 | [`ajreynol:ai-heuresis-r1-claude`](../../../docs/active-dev-branches.md#ai-heuresis-r1-claude) | `--inst-chain --inst-chain-depth=4` | 🔴 **+13 / −259**, net **−246** ([ledger](ledger/2026-09-28-ai-heuresis-branch-sweep.md)) |
 | [`ajreynol:ai-heuresis-r1-claude`](../../../docs/active-dev-branches.md#ai-heuresis-r1-claude) | `--inst-chain --inst-chain-depth=8` | 🔴 **+12 / −377**, net **−365** ([ledger](ledger/2026-09-28-ai-heuresis-branch-sweep.md)) |
@@ -2035,11 +2050,20 @@ Z3*](https://z3prover.github.io/papers/programmingz3.html), 2019.
 gap set (`--stats`); then `--simplification=none`, `--no-static-learning`,
 `--ite-simp` as runs.
 
+**Newer branch, read 2026-11-14** at the tip the shared list names.
+[`ajreynol:boolEq`](../../../docs/active-dev-branches.md#boolEq) takes the rewrites of a Boolean equality with a constant
+(`(= x true)` to `x`, `(= x false)` to `(not x)`, and equalities between
+equalities to constants) out of `TheoryBoolRewriter::preRewrite` and applies
+them as `TheoryBool::ppStaticRewrite`, whose proof is a
+`TrustProofGenerator`. It also touches the circuit propagator and arithmetic's
+static learner, which were not read. It has no option.
+
 **Proposals.** This direction's own; a proposal is listed here and in no
 other direction. Columns and rules: [Proposals](#proposals).
 
 | proposal | run as | ± solved on `quant-07-25` |
 | --- | --- | ---: |
+| [`ajreynol:boolEq`](../../../docs/active-dev-branches.md#boolEq) | *(none — the branch changes behaviour directly)* |  |
 | [`ajreynol:eagerElimDefs`](../../../docs/active-dev-branches.md#eagerElimDefs) | `--eager-elim-defs` | ⚪ **+5 / −1**, net **+4**, inside noise ([ledger](ledger/2026-09-24-branch-sweep.md)) |
 | [`ajreynol:simplifyRecFun`](../../../docs/active-dev-branches.md#simplifyRecFun) | `--simplify-rec-fun` | ⚪ **+4 / −5**, net **−1**, inside noise ([ledger](ledger/2026-09-24-branch-sweep.md)) |
 | [`ajreynol:ufEagerDistinct`](../../../docs/active-dev-branches.md#ufEagerDistinct) | `--uf-eager-distinct` | ⚪ **+4 / −17**, net **−13** ([ledger](ledger/2026-09-24-branch-sweep.md)) |
@@ -2193,12 +2217,22 @@ matching).
 default on the set (three runs), with `QuantifiersEngine::Num_Quantifiers`,
 term-database size and instance counts.
 
+**Newer branch, read 2026-11-14** at the tip the shared list names.
+[`ajreynol:z3-relevance-1`](../../../docs/active-dev-branches.md#z3-relevance-1) adds two `--term-db-mode` values, `relevance` and
+`relevance-all-delay`, that take candidate terms from the relevance manager's
+selection rather than from the monotone merge-marking above. They turn on
+`--relevance-filter`, and `--term-db-rlv-inst-roots` (default true) makes
+instantiation lemmas relevance roots. Whether that selection backtracks with
+the search, as z3's relevancy does, was not read.
+
 **Proposals.** This direction's own; a proposal is listed here and in no
 other direction. Columns and rules: [Proposals](#proposals).
 
 | proposal | run as | ± solved on `quant-07-25` |
 | --- | --- | ---: |
 | `--term-db-mode`, `relevant-all-delay` → `all` | `--term-db-mode=all` | 🔴 **+29 / −129**, net **−100** ([ledger](ledger/2026-09-25-option-sweep-one-reference.md)) |
+| [`ajreynol:z3-relevance-1`](../../../docs/active-dev-branches.md#z3-relevance-1) | `--term-db-mode=relevance` |  |
+| [`ajreynol:z3-relevance-1`](../../../docs/active-dev-branches.md#z3-relevance-1) | `--term-db-mode=relevance-all-delay` |  |
 | [`ajreynol:tdbOldIndex`](../../../docs/active-dev-branches.md#tdbOldIndex) | `--tdb-old-index` | ⚪ **+12 / −15**, net **−3**, inside noise ([ledger](ledger/2026-09-24-branch-sweep.md)) |
 
 ---
