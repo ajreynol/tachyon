@@ -10,6 +10,8 @@ independently at their discretion; discovery continues without waiting for
 that follow-up. The possible implementations below help investigate candidates
 and inform future work.
 
+<a id="the-reference"></a>
+
 > ## The reference
 >
 > Every `± solved` number in this document is a difference against **one
