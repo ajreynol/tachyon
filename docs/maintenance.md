@@ -96,6 +96,10 @@ guides promise, while a developer's interpreter is usually far newer — so synt
 introduced after 3.9 passes locally and fails in CI. `tests/test_python_floor.py`
 reads the source for the cases `ast` alone will not catch, a backslash or the
 enclosing quote reused inside an f-string expression among them.
+The `checks / tooling` and `reports / build` jobs that pin 3.9 run on
+`ubuntu-24.04`, not `ubuntu-latest`: since 2026-10-19 that label names Ubuntu
+26.04, which offers no 3.9. Raising the floor would be a decision of its own,
+not a runner fix.
 
 [`scripts/check.py`](../scripts/check.py) is the executable copy of this
 sequence; it also checks that the two shared suite paths remain named here.
