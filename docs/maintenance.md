@@ -137,18 +137,21 @@ Name the version explicitly; omitting it selects 1 today and would keep doing
 so after later contracts exist. Moving to a different contract is a deliberate
 change to that workflow, never a way to turn a build green.
 
-These conventions are reviewed against kanon `2e78d13`, a clean checkout read
-on 2026-09-20, whose adoption instructions accept the shared workflow and a
+These conventions are reviewed against kanon `847292d`, a clean checkout read
+on 2026-12-06, whose adoption instructions accept the shared workflow and a
 checker pin alike and ask a repository to say which form it took. Contract 1
 accepts this repository's four-field discussion format, which the shared policy
-defines and which omits a `Status` field. Two things in that revision postdate
-the arrangement this guide described: the policy now asks a member's maintenance note to link the
-[ecosystem's human-maintainer list](https://github.com/ajreynol/kanon/blob/main/docs/policy.md#human-maintainers)
-rather than name anybody, which the [front page](../README.md#how-this-repository-is-maintained)
-does; and it says in as many words that a child project uses its parent's
-discussion channel and keeps its own candidate feedback in a ledger under a name
-of its own, which is where heuresis's
-[upstream questions](../tools/heuresis/docs/upstream-questions.md) already sit.
+defines and which omits a `Status` field. The policy says a child project uses
+its parent's discussion channel and keeps its own candidate feedback in a ledger
+under a name of its own, which is where heuresis's
+[upstream questions](../tools/heuresis/docs/upstream-questions.md) sit. It no
+longer asks a member's maintenance note to link the
+[ecosystem's human-maintainer list](https://github.com/ajreynol/kanon/blob/main/docs/policy.md#human-maintainers),
+and says a README must not present that list as its own maintainer roster, so
+the [front page](../README.md#how-this-repository-is-maintained) describes how
+the work is written and supervised and names nobody. Personal credits, if
+recorded, go in a root `AUTHORS` file; tachyon keeps none. Where a child's
+commands live is still open with kanon as `D6` in [discussion.md](discussion.md).
 
 ## Findings and discussion
 

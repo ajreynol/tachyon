@@ -39,8 +39,12 @@ done
 # reference, not a leak.  Everything else is matched case-insensitively.
 PATS=""
 addpat() { [ -n "${1:-}" ] && [ ${#1} -ge 3 ] && PATS="$PATS $1"; }
-addpat "$(whoami)"
-addpat "$(basename "$HOME")"
+# A hosted CI runner's account ("runner" on GitHub Actions) is a shared
+# service identity, not a person's, and is also an ordinary English word.
+if [ "${GITHUB_ACTIONS:-}" != true ]; then
+  addpat "$(whoami)"
+  addpat "$(basename "$HOME")"
+fi
 addpat "$(git config user.email 2>/dev/null | cut -d@ -f1)"
 # The git user's name is deliberately not a pattern: a research repository
 # cites its author's papers by name.  Usernames, home directories and the

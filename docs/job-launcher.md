@@ -80,7 +80,9 @@ table `set_prefix` keys on `"$QUANT_DIR"` for the same reason.
 literal matches for the current username, home-directory basename, Git email
 local part, and the site's host, repository basename and build binary. Public
 URLs, launch records, research ledgers and values shipped in the site template
-are exempt. This is targeted lint, not a guarantee that every possible personal
+are exempt. On GitHub Actions the username and home-directory basename are
+skipped: they name the shared `runner` account, not a person, and "runner" is
+an ordinary word in these guides. This is targeted lint, not a guarantee that every possible personal
 path or name is detected; review records before sharing.
 
 To add a benchmark set: one variable in `site.conf.example` (with a generic
