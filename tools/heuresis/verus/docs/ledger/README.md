@@ -34,6 +34,8 @@ Entries:
 - [`2026-09-25-option-sweep-one-reference.md`](2026-09-25-option-sweep-one-reference.md)
 - [`2026-09-28-ai-heuresis-branch-sweep.md`](2026-09-28-ai-heuresis-branch-sweep.md)
 - [`2026-09-29-dt-elim-0929.md`](2026-09-29-dt-elim-0929.md)
+- [`2026-09-29-central-combinations.md`](2026-09-29-central-combinations.md)
+- [`2026-09-29-jh-rlv-inst-repeat-and-best.md`](2026-09-29-jh-rlv-inst-repeat-and-best.md)
 - [`2026-09-29-lemma-inprocessing-options.md`](2026-09-29-lemma-inprocessing-options.md)
 - [`2026-09-29-overlap-of-winning-arms.md`](2026-09-29-overlap-of-winning-arms.md)
   (an analysis of existing results, nothing run)
