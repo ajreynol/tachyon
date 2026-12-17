@@ -1,15 +1,21 @@
 # Quantified arithmetic progress
 
-**First finding.** On the [2026-12-17 pilot](ledger/2026-12-17-pilot.md),
-selecting nested quantifier elimination for chains of single-variable
-blocks gained 15 LRA solves and lost one on 459 held-out inputs at 30 s.
-Fourteen gains came from one generator. LIA was already solved completely.
+**Current result.** A [preemptive witness check](ledger/2026-12-17-witness.md)
+on private cvc5 branch `ai-qa-parts` improved proof-enabled LRA by
+121 solves at 30 seconds. It tries explicit existential choices in two
+quantifier-free arithmetic subsolvers before starting ordinary CEGQI.
+No Cpc changes were needed.
 
-**Proof status.** Both pilot branches use the original algorithm when
-proofs are requested. In the [five-input check](ledger/2026-12-17-proofs.md),
-both produced identical
-CPC proofs to default and Ethos verified all 15 derivations against the
-inputs. Neither branch has shown a proof-enabled speedup.
+| Proof-enabled comparison | Default LRA | Parts LRA | Won | Lost | LIA both |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Development, 3 s | 1,446/1,960 | 1,559/1,960 | 113 | 0 | 325/325 |
+| Full set, 30 s | 1,853/2,419 | 1,974/2,419 | 124 | 3 | 415/415 |
+
+LRA PAR2 fell 21.3% on the full run. Ethos verified all 1,531
+refutations. Z3 independently checked witnesses for all 123 new SAT
+answers. All gains came from Monniaux. Both binaries solved the three
+losses and one extra unsat case on lower-load reruns. These are results
+on a known regression set. See the [follow-ups](todo.md).
 
 ## Full 30-second baselines
 
@@ -56,7 +62,9 @@ input. Lower is better.
 
 ## Private branch experiments
 
-Each comparison uses the matching default row above. The
+The two original nested-QE branches below use the matching ordinary
+control above. Both [fall back](ledger/2026-12-17-proofs.md) when proofs
+are requested. The
 [ledger](ledger/2026-12-17-pilot.md) includes the repeat, option controls,
 regressions and artifacts. No change has been submitted upstream.
 

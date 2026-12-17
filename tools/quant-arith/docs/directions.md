@@ -5,6 +5,41 @@ targets. The following tests keep the existing proof rules. Run each
 change separately and measure proof-enabled performance against the
 proof-enabled parent.
 
+## Early SAT checks with separate arithmetic solvers
+
+**LRA.** The [witness experiments](ledger/2026-12-17-witness.md) are
+the first private branches here to improve solve count with proofs on.
+Before registering a counterexample lemma, try to construct terms for
+the existential variables using only preceding universal inputs. A
+second solver must rule out every counterexample to the concrete
+strategy. Failure returns to ordinary CEGQI. No new inference enters
+the main solver.
+
+| Branch | Revision | Validation | Development LRA, proofs on |
+| --- | --- | --- | --- |
+| `ai-qa-early` | `aca5cfaf97` | Split on each universal's sign using ITEs | +90, −2 |
+| `ai-qa-parts` | `f2948a7d1d` | Represent each universal as the difference of two nonnegative values | +113, −0 |
+
+The current template commits to a single disjunct wherever it uses a
+disjunction. Measure how often splitting on one guard would cover the
+remaining satisfiable cases. Keep the independent counterexample check.
+For LIA, fractional witnesses are insufficient. Try an integer-only
+template on genuinely alternating formulas before generalizing.
+
+**Opposite polarity.** There may be useful universal choices for
+refutations as well. Extract the first move from a candidate
+counterstrategy and submit it as an ordinary instantiation. Later
+moves may use earlier Skolem constants only when they are in scope.
+Require a complete derivation from the original assertions. Never infer
+unsat from failure to find a witness or from a strategy search result.
+
+**Solver state.** Distinguish reset cost, retained learning and the
+cost of simultaneously active facts. The [snapshot replay](ledger/2026-12-17-witness.md#what-the-state-experiment-shows)
+favored reuse after pop. Measure the effect of retaining unrelated
+active arithmetic facts separately, including conflict-heavy examples.
+Check whether `CegInstantiator::processAssertions` spends significant
+time scanning facts and equality classes belonging to other obligations.
+
 ## Scheduling ordinary instantiations
 
 **LRA.** At 30 seconds default still misses 243 of 600 inputs in

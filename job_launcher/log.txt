@@ -530,3 +530,44 @@ solve_dir_rec_par_cvc5 -t 3 qa-7499df5118 cvc5_solve.sh qa-121726-produce-parent
 solve_dir_rec_par_cvc5 -t 3 qa-7499df5118 cvc5_solve.sh qa-121726-produce-dev3r -q --produce-proofs
 # qa-7499df5118: git 7499df5118 on branch master
 
+# 2026-12-17 10:49 [dev1:~/analysis/qarith-121726/dev] (qa-produce.conf)
+# queued 1/4 in window qa-121726-produce-pre3
+# quant-arith baseline, default cvc5 with proof production enabled
+solve_dir_rec_par_cvc5 -t 3 qa-7499df5118 cvc5_solve.sh qa-121726-produce-pre3 -q --produce-proofs
+# qa-7499df5118: git 7499df5118 on branch master
+
+# 2026-12-17 10:49 [dev1:~/analysis/qarith-121726/dev] (qa-candidate-produce.conf)
+# queued 2/4 in window qa-121726-produce-pre3
+# quant-arith, private cvc5 candidate aca5cfaf97 with proof production
+solve_dir_rec_par_cvc5 -t 3 qa-early cvc5_solve.sh qa-121726-produce-early -q --produce-proofs
+# qa-early: git 7499df5118 on branch master
+
+# 2026-12-17 10:49 [dev1:~/analysis/qarith-121726/dev] (qa-default.conf)
+# queued 3/4 in window qa-121726-produce-pre3
+# quant-arith pilot, default cvc5
+solve_dir_rec_par_cvc5 -t 3 qa-7499df5118 cvc5_solve.sh qa-121726-default-pre3 -q
+# qa-7499df5118: git 7499df5118 on branch master
+
+# 2026-12-17 10:49 [dev1:~/analysis/qarith-121726/dev] (qa-candidate.conf)
+# queued 4/4 in window qa-121726-produce-pre3
+# quant-arith pilot, private cvc5 candidate aca5cfaf97 against unmodified cvc5
+solve_dir_rec_par_cvc5 -t 3 qa-early cvc5_solve.sh qa-121726-early -q
+# qa-early: git 7499df5118 on branch master
+
+# 2026-12-17 10:52 [dev1:~/analysis/qarith-121726/dev] (qa-candidate-produce.conf)
+# queued 1/2 in window qa-121726-produce-parts
+# quant-arith, private cvc5 candidate f2948a7d1d with proof production
+solve_dir_rec_par_cvc5 -t 3 qa-parts cvc5_solve.sh qa-121726-produce-parts -q --produce-proofs
+# qa-parts: git 7499df5118 on branch master
+
+# 2026-12-17 10:52 [dev1:~/analysis/qarith-121726/dev] (qa-candidate.conf)
+# queued 2/2 in window qa-121726-produce-parts
+# quant-arith pilot, private cvc5 candidate f2948a7d1d against unmodified cvc5
+solve_dir_rec_par_cvc5 -t 3 qa-parts cvc5_solve.sh qa-121726-parts -q
+# qa-parts: git 7499df5118 on branch master
+
+# 2026-12-17 10:55 [dev1:~/analysis/qarith-121726/all] (qa-candidate-produce.conf)
+# quant-arith, private cvc5 candidate f2948a7d1d with proof production
+solve_dir_rec_par_cvc5 -t 30 qa-parts cvc5_solve.sh qa-121726-produce-parts-all30 -q --produce-proofs
+# qa-parts: git 7499df5118 on branch master
+
