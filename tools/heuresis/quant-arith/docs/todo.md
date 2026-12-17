@@ -1,19 +1,21 @@
 # Next experiments
 
-Agent priorities after the [early SAT experiments](ledger/2026-12-17-witness.md).
+Agent priorities after the [search experiment](ledger/2026-12-17-search.md).
 The [iteration procedure](../README.md#one-autonomous-iteration) applies
 to each task. The first holdout has been inspected. Apply the
 [proof requirement](../README.md#proof-production) to every experiment.
 
-1. **LRA · Validate the witness branch.** Rebuild the parent and
-   `ai-qa-parts` cleanly on a current common base. Run the solver
-   regression suite. Test a fresh family with alternation, especially
+1. **LRA · Recover the two persistent SAT regressions.** Trace
+   `mjollnir1/formula_162.smt2` and `mjollnir5/formula_115.smt2`.
+   Compare last-call registration without probes, a failed probe, and
+   continued synthesis on Skolem-dependent formulas. Check the cost to
+   the 229 new refutations over parts before narrowing eligibility.
+2. **LRA · Validate search independently.** Rebuild the parent, parts
+   and `ai-qa-search` cleanly on a current common base. Run the full
+   solver regression suite. Test another family with alternation and
    formulas requiring different disjuncts on opposite sides of a guard.
-   Track the cost of failed probes and sensitivity to the 80 ms budgets.
-2. **LRA · Try proof-producing counterexamples.** Start with the
-   [opposite-polarity candidates](directions.md#early-sat-checks-with-separate-arithmetic-solvers).
-   Measure the effect of the first universal term alone. Use the normal
-   instantiation path and check every new refutation against its input.
+   Repeat in reverse order. Check sensitivity to the 80 ms budgets
+   and repeat the full CPC replay.
 3. **LRA · Measure active arithmetic state.** Instrument time spent
    scanning facts versus solving arithmetic in group 1 input 018 and
    group 2 input 045. Include conflicts and compare equal workloads

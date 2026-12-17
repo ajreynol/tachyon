@@ -5,10 +5,25 @@ targets. The following tests keep the existing proof rules. Run each
 change separately and measure proof-enabled performance against the
 proof-enabled parent.
 
+## Strategies during CEGQI search
+
+[Search](ledger/2026-12-17-search.md) defers the counterexample lemma
+until the formula is active. A validated strategy can discharge an
+individual obligation. An opposite-polarity strategy can only propose
+a standard instantiation for its leading block. Later rounds can
+use earlier Skolem terms. This preserves ordinary proof production.
+A traversal of the formula DAG replaces the syntax limits in parts.
+
+The strongest evidence is for these successive instantiations on
+alternating LRA. The open problem is how often to try them. Some
+SAT inputs that defeat both strategy templates expose many more
+obligations during ordinary CEGQI. Count failed calls and time spent
+constructing constraints separately from changes in search order.
+
 ## Early SAT checks with separate arithmetic solvers
 
 **LRA.** The [witness experiments](ledger/2026-12-17-witness.md) are
-the first private branches here to improve solve count with proofs on.
+the first branches here to improve solve count with proofs on.
 Before registering a counterexample lemma, try to construct terms for
 the existential variables using only preceding universal inputs. A
 second solver must rule out every counterexample to the concrete
@@ -17,8 +32,8 @@ the main solver.
 
 | Branch | Revision | Validation | Development LRA, proofs on |
 | --- | --- | --- | --- |
-| `ai-qa-early` | `aca5cfaf97` | Split on each universal's sign using ITEs | +90, −2 |
-| `ai-qa-parts` | `f2948a7d1d` | Represent each universal as the difference of two nonnegative values | +113, −0 |
+| [`ai-qa-early`](https://github.com/ajreynol/cvc5/tree/ai-qa-early) | `aca5cfaf97` | Split on each universal's sign using ITEs | +90, −2 |
+| [`ai-qa-parts`](https://github.com/ajreynol/cvc5/tree/ai-qa-parts) | `f2948a7d1d` | Represent each universal as the difference of two nonnegative values | +113, −0 |
 
 The current template commits to a single disjunct wherever it uses a
 disjunction. Measure how often splitting on one guard would cover the
@@ -26,12 +41,9 @@ remaining satisfiable cases. Keep the independent counterexample check.
 For LIA, fractional witnesses are insufficient. Try an integer-only
 template on genuinely alternating formulas before generalizing.
 
-**Opposite polarity.** There may be useful universal choices for
-refutations as well. Extract the first move from a candidate
-counterstrategy and submit it as an ordinary instantiation. Later
-moves may use earlier Skolem constants only when they are in scope.
-Require a complete derivation from the original assertions. Never infer
-unsat from failure to find a witness or from a strategy search result.
+**Opposite polarity.** The [search experiment](#strategies-during-cegqi-search)
+now uses these terms. Keep UNSAT dependent on a complete derivation
+from the original assertions.
 
 **Solver state.** Distinguish reset cost, retained learning and the
 cost of simultaneously active facts. The [snapshot replay](ledger/2026-12-17-witness.md#what-the-state-experiment-shows)
@@ -80,10 +92,10 @@ with existing Cpc rules or use the heuristic to guide an already supported
 inference. See the [proof check](ledger/2026-12-17-proofs.md) and
 [project rule](../README.md#proof-production).
 
-| Private cvc5 branch | Revision | Change from the common base | Outcome |
+| cvc5 branch | Revision | Change from the common base | Outcome |
 | --- | --- | --- | --- |
 | `ai-qa-unit-qe` | `4fe2dde0ef` | Require two consecutive one-variable blocks, +21/−1 lines | Net +83 development LRA. Two Scholl losses |
-| `ai-qa-chain-qe` | `fab3c12a92` | Require three such blocks, +32/−1 lines | Net +84 development and +14 held-out LRA. One loss in each split |
+| [`ai-qa-chain-qe`](https://github.com/ajreynol/cvc5/tree/ai-qa-chain-qe) | `fab3c12a92` | Require three such blocks, +32/−1 lines | Net +84 development and +14 held-out LRA. One loss in each split |
 
 A narrower condition avoided some losses from global nested elimination.
 It still permits expensive eliminations. Identify which intermediate

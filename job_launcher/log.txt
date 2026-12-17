@@ -571,3 +571,63 @@ solve_dir_rec_par_cvc5 -t 3 qa-parts cvc5_solve.sh qa-121726-parts -q
 solve_dir_rec_par_cvc5 -t 30 qa-parts cvc5_solve.sh qa-121726-produce-parts-all30 -q --produce-proofs
 # qa-parts: git 7499df5118 on branch master
 
+# 2026-12-17 12:30 [dev1:~/analysis/qarith-121726/dev] (qa-produce.conf)
+# queued 1/2 in window qa-121726-produce-active-ctrl
+# quant-arith baseline, default cvc5 with proof production enabled
+solve_dir_rec_par_cvc5 -t 3 qa-7499df5118 cvc5_solve.sh qa-121726-produce-active-ctrl -q --produce-proofs
+# qa-7499df5118: git 7499df5118 on branch master
+
+# 2026-12-17 12:30 [dev1:~/analysis/qarith-121726/dev] (qa-candidate-produce.conf)
+# queued 2/2 in window qa-121726-produce-active-ctrl
+# quant-arith, private cvc5 candidate f2948a7d1d with proof production
+solve_dir_rec_par_cvc5 -t 3 qa-parts cvc5_solve.sh qa-121726-produce-parts-ctrl -q --produce-proofs
+# qa-parts: git 7499df5118 on branch master
+
+# 2026-12-17 12:31 [dev1:~/analysis/qarith-121726/dev] (qa-candidate-produce.conf)
+# queued 1/2 in window qa-121726-produce-active
+# quant-arith, private cvc5 candidate 9fd6e10a2e with proof production
+solve_dir_rec_par_cvc5 -t 3 qa-active cvc5_solve.sh qa-121726-produce-active -q --produce-proofs
+# qa-active: git 7499df5118 on branch master
+
+# 2026-12-17 12:31 [dev1:~/analysis/qarith-121726/dev] (qa-search-last.conf)
+# queued 2/2 in window qa-121726-produce-active
+# quant-arith, private cvc5 candidate 9c911accd1 with proof production
+solve_dir_rec_par_cvc5 -t 3 qa-last cvc5_solve.sh qa-121726-produce-last -q --produce-proofs
+# qa-last: git 7499df5118 on branch master
+
+# 2026-12-17 12:33 [dev1:~/analysis/qarith-121726/dev] (qa-candidate-produce.conf)
+# queued 1/2 in window qa-121726-produce-search
+# quant-arith, private cvc5 candidate 8a3cb2c59c with proof production
+solve_dir_rec_par_cvc5 -t 3 qa-search cvc5_solve.sh qa-121726-produce-search -q --produce-proofs
+# qa-search: git 7499df5118 on branch master
+
+# 2026-12-17 12:33 [dev1:~/analysis/qarith-121726/all] (qa-search-all30.conf)
+# queued 2/2 in window qa-121726-produce-search
+# quant-arith, private cvc5 candidate 8a3cb2c59c with proof production
+solve_dir_rec_par_cvc5 -t 30 qa-search cvc5_solve.sh qa-121726-produce-search-all30 -q --produce-proofs
+# qa-search: git 7499df5118 on branch master
+
+# 2026-12-17 12:39 [dev1:~/analysis/qarith-121726/dev] (qa-candidate.conf)
+# queued 1/4 in window qa-121726-search
+# quant-arith pilot, private cvc5 candidate 8a3cb2c59c against unmodified cvc5
+solve_dir_rec_par_cvc5 -t 3 qa-search cvc5_solve.sh qa-121726-search -q
+# qa-search: git 7499df5118 on branch master
+
+# 2026-12-17 12:39 [dev1:~/analysis/qarith-121726/dev] (qa-default.conf)
+# queued 2/4 in window qa-121726-search
+# quant-arith pilot, default cvc5
+solve_dir_rec_par_cvc5 -t 3 qa-7499df5118 cvc5_solve.sh qa-121726-default-active-ctrl -q
+# qa-7499df5118: git 7499df5118 on branch master
+
+# 2026-12-17 12:39 [dev1:~/analysis/qarith-121726/dev] (qa-search-parts.conf)
+# queued 3/4 in window qa-121726-search
+# quant-arith pilot, private cvc5 candidate f2948a7d1d against unmodified cvc5
+solve_dir_rec_par_cvc5 -t 3 qa-parts cvc5_solve.sh qa-121726-parts-ctrl -q
+# qa-parts: git 7499df5118 on branch master
+
+# 2026-12-17 12:39 [dev1:~/analysis/qarith-121726/dev] (qa-search-follow.conf)
+# queued 4/4 in window qa-121726-search
+# quant-arith, private cvc5 candidate 043ce82d65 with proof production
+solve_dir_rec_par_cvc5 -t 3 qa-follow cvc5_solve.sh qa-121726-produce-follow -q --produce-proofs
+# qa-follow: git 7499df5118 on branch master
+

@@ -1,7 +1,26 @@
 # Quantified arithmetic progress
 
-**Current result.** A [preemptive witness check](ledger/2026-12-17-witness.md)
-on private cvc5 branch `ai-qa-parts` improved proof-enabled LRA by
+**Try `ai-qa-search` first.** The [search experiment](ledger/2026-12-17-search.md)
+kept all 123 previous SAT gains against default. It also used the opposite
+strategy to choose instantiation terms during search. CEGQI can now follow
+a sequence of moves across several quantifier blocks using existing proofs.
+
+| 30 s with proofs | LRA solved | SAT | UNSAT | LRA PAR2 s | LIA solved |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Default | 1,853/2,419 | 588 | 1,265 | 34,716.66 | 415/415 |
+| [Parts](https://github.com/ajreynol/cvc5/tree/ai-qa-parts) | 1,974/2,419 | 709 | 1,265 | 27,317.11 | 415/415 |
+| Search `8a3cb2c59c` | 2,201/2,419 | 707 | 1,494 | 13,655.60 | 415/415 |
+
+Against parts, search gained 230 cases and lost three. **229 of the gains
+were UNSAT.** Ethos checked all 1,760 refutations across both logics with
+the existing Cpc signature. Two [SAT regressions](ledger/2026-12-17-search.md#regressions)
+persisted at 42 seconds. All net gains against default came from Monniaux
+on the known regression set. See the [follow-ups](todo.md).
+
+## Original witness experiment
+
+The [preemptive witness check](ledger/2026-12-17-witness.md)
+on cvc5 branch `ai-qa-parts` improved proof-enabled LRA by
 121 solves at 30 seconds. It tries explicit existential choices in two
 quantifier-free arithmetic subsolvers before starting ordinary CEGQI.
 No Cpc changes were needed.
@@ -60,7 +79,7 @@ input. Lower is better.
 | [2026-12-17](ledger/2026-12-17-pilot.md) | `7499df5118` | dev | 3 s | 325/325 | 65.36 | 1,446/1,960 | 3,172.78 |
 | [2026-12-17](ledger/2026-12-17-pilot.md) | `7499df5118` | holdout | 30 s | 90/90 | 11.58 | 368/459 | 5,590.92 |
 
-## Private branch experiments
+## Earlier nested-QE experiments
 
 The two original nested-QE branches below use the matching ordinary
 control above. Both [fall back](ledger/2026-12-17-proofs.md) when proofs
