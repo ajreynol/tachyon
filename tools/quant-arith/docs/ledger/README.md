@@ -1,0 +1,17 @@
+# Experiment ledger
+
+| Date | Question | Evidence |
+| --- | --- | --- |
+| [2026-12-17](2026-12-17-pilot.md) | When does nested elimination help? | Fixed split, repeated default, four option probes, two private branches and a longer holdout comparison |
+| [2026-12-17](2026-12-17-proofs.md) | What happens when proofs are requested? | Source audit and 15 CPC checks of the original proof path |
+
+Append a dated record per investigation. Include the input manifest and split,
+host, binary hashes, revisions, flags, job names, timeout, concurrency, scoring
+command, family breakdown, losses and answer checks. Record
+[proof support](../../README.md#proof-production), whether the new algorithm
+ran in proof mode, Cpc changes if any, checker and signature revisions,
+coverage and results. For a [broader redesign](../../README.md#design-preference),
+record which interfaces change and what the extra complexity buys over a
+local alternative. Mark untested configurations explicitly. State what the
+measurements cannot distinguish. Preserve earlier records and link corrections. Follow the
+[retention policy](../../../../docs/maintenance.md#result-retention).

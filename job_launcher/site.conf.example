@@ -20,6 +20,11 @@ BASELINE_BRANCH=master        # branch that `submit --baseline` builds against
 # ---- names the tracked configs use.  A config never contains a path or a
 #      binary name; it says DIR=$QUANT_DIR, BINARY=$CVC5_BIN, and so on.
 QUANT_DIR='~/benchmarks/quant'   # the quantified benchmark set used by quant-*.conf
+QARITH_DIR='~/benchmarks/quant-arith/dev'  # staged LIA and LRA development split
+QARITH_BIN=cvc5-qa               # private copy of the pinned build for qa-*.conf
+QARITH_CANDIDATE=cvc5-qa-trial   # private build for qa-candidate.conf
+QARITH_TAG=trial                 # unique candidate job tag
+QARITH_REV=trial-commit          # actual source revision, even if SCM output names the parent
 CVC5_BIN=cvc5                    # the cvc5 being measured (= REPO_BINARY if submit builds it)
 Z3_BIN=z3                        # the comparison point; record its version in the ledger
 
@@ -28,6 +33,7 @@ Z3_BIN=z3                        # the comparison point; record its version in t
 set_prefix() {           # DIR -> benchmark-set prefix; return 1 if unknown
   case "$1" in
     "$QUANT_DIR") echo quant ;;
+    "$QARITH_DIR") echo qa ;;
     *) return 1 ;;
   esac
 }

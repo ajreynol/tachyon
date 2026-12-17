@@ -18,6 +18,7 @@ this repository's discovery work.
 | [elaphros](tools/elaphros/README.md) | What does producing a proof cost cvc5, and where does that cost go? |
 | [heuresis](tools/heuresis/README.md) | What do quantified benchmarks where z3 is much faster reveal about cvc5? |
 | [metagraphe](tools/metagraphe/README.md) | Which useful string and bit-vector rewrites is cvc5 missing? |
+| [quant-arith](tools/quant-arith/README.md) | Can experimental cvc5 branches beat default on quantified LIA and LRA? |
 
 Metagraphe's [rewrite database](tools/metagraphe/rewrite_db/README.md) holds
 the candidates, RARE drafts, and evidence from two kinds of source: its first

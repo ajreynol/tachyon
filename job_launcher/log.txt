@@ -422,3 +422,63 @@ solve_dir_rec_par_cvc5 -t 30 ajr-cvc5 cvc5_solve.sh quant-092326-w1-term-db-mode
 solve_dir_rec_par_cvc5 -t 30 ajr-cvc5 cvc5_solve.sh quant-092326-w1-theoryof-mode-type -q --no-cbqi --user-pat=strict --sat-solver=cadical --theoryof-mode=type
 # ajr-cvc5: git d7d5b948c1 on branch master
 
+# 2026-12-17 10:01 [dev1:~/analysis/qarith-121726/dev] (qa-default.conf)
+# queued 1/2 in window qa-121726-default
+# quant-arith pilot, default cvc5
+solve_dir_rec_par_cvc5 -t 3 qa-7499df5118 cvc5_solve.sh qa-121726-default -q
+# qa-7499df5118: git 7499df5118 on branch master
+
+# 2026-12-17 10:01 [dev1:~/analysis/qarith-121726/dev] (qa-min.conf)
+# queued 2/2 in window qa-121726-default
+# quant-arith pilot, try the side with fewer CEGQI bounds first
+solve_dir_rec_par_cvc5 -t 3 qa-7499df5118 cvc5_solve.sh qa-121726-min -q --cegqi-min-bounds
+# qa-7499df5118: git 7499df5118 on branch master
+
+# 2026-12-17 10:02 [dev1:~/analysis/qarith-121726/dev] (qa-nomid.conf)
+# queued 1/2 in window qa-121726-nomid
+# quant-arith pilot, disable CEGQI midpoints
+solve_dir_rec_par_cvc5 -t 3 qa-7499df5118 cvc5_solve.sh qa-121726-nomid -q --no-cegqi-midpoint
+# qa-7499df5118: git 7499df5118 on branch master
+
+# 2026-12-17 10:02 [dev1:~/analysis/qarith-121726/dev] (qa-nested.conf)
+# queued 2/2 in window qa-121726-nomid
+# quant-arith pilot, enable nested quantifier elimination
+solve_dir_rec_par_cvc5 -t 3 qa-7499df5118 cvc5_solve.sh qa-121726-nested -q --cegqi-nested-qe
+# qa-7499df5118: git 7499df5118 on branch master
+
+# 2026-12-17 10:05 [dev1:~/analysis/qarith-121726/dev] (qa-candidate.conf)
+# queued 1/2 in window qa-121726-unit
+# quant-arith pilot, private cvc5 candidate 4fe2dde0ef against its unmodified parent
+solve_dir_rec_par_cvc5 -t 3 qa-unit cvc5_solve.sh qa-121726-unit -q
+# qa-unit: git 7499df5118 on branch master
+
+# 2026-12-17 10:05 [dev1:~/analysis/qarith-121726/dev] (qa-default.conf)
+# queued 2/2 in window qa-121726-unit
+# quant-arith pilot, default cvc5
+solve_dir_rec_par_cvc5 -t 3 qa-7499df5118 cvc5_solve.sh qa-121726-default-repeat -q
+# qa-7499df5118: git 7499df5118 on branch master
+
+# 2026-12-17 10:06 [dev1:~/analysis/qarith-121726/dev] (qa-candidate.conf)
+# queued 1/2 in window qa-121726-chain
+# quant-arith pilot, private cvc5 candidate fab3c12a92 against unmodified cvc5
+solve_dir_rec_par_cvc5 -t 3 qa-chain cvc5_solve.sh qa-121726-chain -q
+# qa-chain: git 7499df5118 on branch master
+
+# 2026-12-17 10:06 [dev1:~/analysis/qarith-121726/dev] (qa-infint.conf)
+# queued 2/2 in window qa-121726-chain
+# quant-arith pilot, try virtual infinity for integer bounds
+solve_dir_rec_par_cvc5 -t 3 qa-7499df5118 cvc5_solve.sh qa-121726-infint -q --cegqi-inf-int
+# qa-7499df5118: git 7499df5118 on branch master
+
+# 2026-12-17 10:07 [dev1:~/analysis/qarith-121726/holdout] (qa-default.conf)
+# queued 1/2 in window qa-121726-default-h30
+# quant-arith pilot, default cvc5
+solve_dir_rec_par_cvc5 -t 30 qa-7499df5118 cvc5_solve.sh qa-121726-default-h30 -q
+# qa-7499df5118: git 7499df5118 on branch master
+
+# 2026-12-17 10:07 [dev1:~/analysis/qarith-121726/holdout] (qa-candidate.conf)
+# queued 2/2 in window qa-121726-default-h30
+# quant-arith pilot, private cvc5 candidate fab3c12a92 against unmodified cvc5
+solve_dir_rec_par_cvc5 -t 30 qa-chain cvc5_solve.sh qa-121726-chain-h30 -q
+# qa-chain: git 7499df5118 on branch master
+
