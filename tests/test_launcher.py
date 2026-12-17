@@ -204,6 +204,25 @@ esac
         self.assertNotEqual(result.returncode, 0)
         self.assertIn("personal pattern 'private.host' appears in: public.txt", result.stdout)
 
+    def test_cvc5_wrapper_logs_why_a_run_printed_nothing(self):
+        errlog = self.root / "errors.txt"
+        env = dict(self.env, HEURESIS_ERRLOG=str(errlog))
+        wrapper = self.launcher / "host" / "cvc5_solve.sh"
+        for body, token, reason in [("kill -SEGV $$", "none", "no output; killed by signal 11 (exit status 139)"),
+                                    ("exit 3", "none", "no output; exit status 3"),
+                                    ("echo unsat", "unsat", None)]:
+            with self.subTest(body=body):
+                errlog.write_text("")
+                solver = self.bin / "solver"
+                self.script(solver, f"#!/bin/bash\n{body}\n")
+                result = subprocess.run([str(wrapper), "-b", str(solver), "bench.smt2"], cwd=self.root,
+                                        env=env, capture_output=True, text=True)
+                self.assertEqual(result.stdout.strip(), token, result.stderr)
+                if reason is None:
+                    self.assertEqual(errlog.read_text(), "")
+                else:
+                    self.assertEqual(errlog.read_text(), f"bench.smt2\t{reason}\n")
+
 
 if __name__ == "__main__":
     unittest.main()

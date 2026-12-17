@@ -37,8 +37,16 @@ log_reason() {
 function trywith {
   limit=$1; shift;
   result="$({ ulimit -S -t "$limit"; $BIN "$@"; } 2>&1)"
+  status=$?
   if [[ -z "$result" ]]; then
+    # No output at all is almost always a crash (a segfault prints nothing).
+    # The token stays "none" so no recorded number moves; the reason is logged.
     echo "none"
+    if [ "$status" -gt 128 ]; then
+      log_reason "$BENCH" "no output; killed by signal $((status - 128)) (exit status $status)"
+    else
+      log_reason "$BENCH" "no output; exit status $status"
+    fi
     exit
   fi
   case "$result" in
