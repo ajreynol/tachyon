@@ -482,3 +482,51 @@ solve_dir_rec_par_cvc5 -t 30 qa-7499df5118 cvc5_solve.sh qa-121726-default-h30 -
 solve_dir_rec_par_cvc5 -t 30 qa-chain cvc5_solve.sh qa-121726-chain-h30 -q
 # qa-chain: git 7499df5118 on branch master
 
+# 2026-12-17 10:19 [dev1:~/analysis/qarith-121726/all] (qa-default.conf)
+# queued 1/2 in window qa-121726-default-all30
+# quant-arith pilot, default cvc5
+solve_dir_rec_par_cvc5 -t 30 qa-7499df5118 cvc5_solve.sh qa-121726-default-all30 -q
+# qa-7499df5118: git 7499df5118 on branch master
+
+# 2026-12-17 10:19 [dev1:~/analysis/qarith-121726/all] (qa-produce.conf)
+# queued 2/2 in window qa-121726-default-all30
+# quant-arith baseline, default cvc5 with proof production enabled
+solve_dir_rec_par_cvc5 -t 30 qa-7499df5118 cvc5_solve.sh qa-121726-produce-all30 -q --produce-proofs
+# qa-7499df5118: git 7499df5118 on branch master
+
+# 2026-12-17 10:32 [dev1:~/analysis/qarith-121726/dev] (qa-produce.conf)
+# queued 1/3 in window qa-121726-produce-dev3
+# quant-arith baseline, default cvc5 with proof production enabled
+solve_dir_rec_par_cvc5 -t 3 qa-7499df5118 cvc5_solve.sh qa-121726-produce-dev3 -q --produce-proofs
+# qa-7499df5118: git 7499df5118 on branch master
+
+# 2026-12-17 10:32 [dev1:~/analysis/qarith-121726/dev] (qa-produce-parents.conf)
+# queued 2/3 in window qa-121726-produce-dev3
+# quant-arith, allow active parents in ordinary CEGQI with proof production
+solve_dir_rec_par_cvc5 -t 3 qa-7499df5118 cvc5_solve.sh qa-121726-produce-parents-dev3 -q --produce-proofs --no-cegqi-innermost
+# qa-7499df5118: git 7499df5118 on branch master
+
+# 2026-12-17 10:32 [dev1:~/analysis/qarith-121726/dev] (qa-produce-nolift.conf)
+# queued 3/3 in window qa-121726-produce-dev3
+# quant-arith, disable ITE lifting in quantified formulas with proof production
+solve_dir_rec_par_cvc5 -t 3 qa-7499df5118 cvc5_solve.sh qa-121726-produce-nolift-dev3 -q --produce-proofs --ite-lift-quant=none
+# qa-7499df5118: git 7499df5118 on branch master
+
+# 2026-12-17 10:35 [dev1:~/analysis/qarith-121726/dev] (qa-produce-nolift.conf)
+# queued 1/3 in window qa-121726-produce-nolift-dev3r
+# quant-arith, disable ITE lifting in quantified formulas with proof production
+solve_dir_rec_par_cvc5 -t 3 qa-7499df5118 cvc5_solve.sh qa-121726-produce-nolift-dev3r -q --produce-proofs --ite-lift-quant=none
+# qa-7499df5118: git 7499df5118 on branch master
+
+# 2026-12-17 10:35 [dev1:~/analysis/qarith-121726/dev] (qa-produce-parents.conf)
+# queued 2/3 in window qa-121726-produce-nolift-dev3r
+# quant-arith, allow active parents in ordinary CEGQI with proof production
+solve_dir_rec_par_cvc5 -t 3 qa-7499df5118 cvc5_solve.sh qa-121726-produce-parents-dev3r -q --produce-proofs --no-cegqi-innermost
+# qa-7499df5118: git 7499df5118 on branch master
+
+# 2026-12-17 10:35 [dev1:~/analysis/qarith-121726/dev] (qa-produce.conf)
+# queued 3/3 in window qa-121726-produce-nolift-dev3r
+# quant-arith baseline, default cvc5 with proof production enabled
+solve_dir_rec_par_cvc5 -t 3 qa-7499df5118 cvc5_solve.sh qa-121726-produce-dev3r -q --produce-proofs
+# qa-7499df5118: git 7499df5118 on branch master
+

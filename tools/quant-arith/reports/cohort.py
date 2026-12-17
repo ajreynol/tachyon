@@ -34,16 +34,17 @@ def inventory(root):
             yield split, name, status[0].decode(), digest
 
 
-def stage(root, out):
+def stage(root, out, include_all=False):
     root = root.resolve()
     rows = list(inventory(root))
     out.mkdir(parents=True)
     counts = Counter()
     with (out / "manifest.tsv").open("x") as manifest:
         for split, name, status, digest in rows:
-            link = out / split / name
-            link.parent.mkdir(parents=True, exist_ok=True)
-            link.symlink_to(root / name)
+            for directory in (split, "all") if include_all else (split,):
+                link = out / directory / name
+                link.parent.mkdir(parents=True, exist_ok=True)
+                link.symlink_to(root / name)
             print(split, name, status, digest, sep="\t", file=manifest)
             counts[split, name.split("/")[0], status] += 1
     print(sorted(counts.items()))
@@ -54,5 +55,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path)
     parser.add_argument("out", type=Path)
+    parser.add_argument("--include-all", action="store_true",
+                        help="also stage both splits together under all/ for full runs")
     args = parser.parse_args()
-    stage(args.root, args.out)
+    stage(args.root, args.out, args.include_all)

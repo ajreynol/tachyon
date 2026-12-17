@@ -1,5 +1,35 @@
 # Research directions
 
+Use [the 30-second baselines](ledger/2026-12-17-baselines.md) to choose
+targets. The following tests keep the existing proof rules. Run each
+change separately and measure proof-enabled performance against the
+proof-enabled parent.
+
+## Scheduling ordinary instantiations
+
+**LRA.** At 30 seconds default still misses 243 of 600 inputs in
+`mjollnir1` and `mjollnir2`. On the development split, 74 cases solved
+by chain within three seconds still time out on default at 30 seconds.
+This gives us a set of deep, alternating formulas to diagnose. The
+different budgets make this unsuitable as a branch score.
+
+In cvc5 `7499df5118`, `InstStrategyCegqi::reset_round` removes active
+parents with active children by default. `check` iterates over the
+remaining quantifiers. A sort cannot help if only one survives.
+
+1. Count active and eligible quantifiers per round, successful
+   instantiations, and parent/child dependency lemmas. Compare the
+   three-second wins with the two [reproduced losses](ledger/2026-12-17-pilot.md#answer-checks-and-regressions).
+2. Use the [parent probe](ledger/2026-12-17-screen.md) to trace the
+   first useful parent instantiation in a repeatable win. Look for a
+   difference from the loss on `mjollnir2/formula_045.smt2`, where
+   removing the filter more than tripled dependency lemmas.
+3. If useful, try one local change in `inst_strategy_cegqi.cpp`. Allow
+   the nearest active parent an extra turn after repeated unproductive
+   rounds on a singleton chain. Keep the normal child visits, standard
+   instantiation proof and completeness checks. Drop this idea if the
+   stalls never occur or earlier visits only add work.
+
 ## Nested elimination
 
 **LRA.** Quantifiers with many alternations and small blocks may be easier
@@ -28,14 +58,42 @@ These are local prototypes. See the [build record](ledger/2026-12-17-pilot.md#ar
 
 ## Cost of integer instantiations
 
-**LIA.** The pilot has no default timeouts. Almost all of its development
-CPU time goes to `psyco`. Measure changes in instantiation rounds, cost per
-round and absolute seconds. The first integer bound experiment increased
-CPU time. The role of Boolean choices and nested `ite` terms remains open.
+**LIA.** All 415 cases solve. The 188 `psyco` inputs account for 76.98 of
+78.87 ordinary CPU seconds. In the source, `091`, `094` and `174` contain
+139, 120 and 77 `ite` occurrences respectively, compared with seven in
+the quick `002`. Check how much structure survives rewriting. Separate
+time spent on Boolean decisions and arithmetic from the number of
+instantiation rounds. The [first counters](ledger/2026-12-17-screen.md)
+show fewer instantiations without lifting on 091 and 094. Disabling
+conditional splitting made no difference to the counts.
+
+In `QuantifiersRewriter::computeProcessTerms2`, the default simple mode
+lifts an equality over an ITE if a branch already matches the opposite
+side or if both sides of a branch equality are constants. Count those
+two triggers separately. Try skipping one trigger on quantified integer
+equalities where the same ITE occurs more than once. Compare against
+both default and no lifting. Keep the existing rewrite and proof
+generator for all retained lifts.
+
+If integer substitution dominates, test prioritizing variables with a
+simple defining equality inside the integer group in
+`ceg_instantiator.cpp`. `registerCounterexampleLemma` registers auxiliary
+variables including ITE skolems. Keep reals ahead of integers and use
+the existing `d_var_order_index` mapping back to binder order in
+`doAddInstantiation`. Check that the ordering actually changes and
+repeat the full family before crediting a small time difference.
 
 ## Real bound selection
 
 **LRA.** Disabling midpoints gained 18 development solves and lost two.
-Most gains came from the wider Monniaux blocks. Test whether the cost of
-constructing and rewriting larger terms predicts the effect before trying
-to combine this with nested elimination.
+Only three of the 18 gains remain timeouts for default at 30 seconds.
+Use those cases to measure term growth, coefficient sizes and time
+spent rewriting versus the number of instantiations. Try breaking ties
+among equally good bounds in `ceg_arith_instantiator.cpp` by the size of
+the resulting term. Reject it if the relevant ties are too rare.
+
+Keep midpoints for strict real bounds. In the pinned
+`src/smt/set_defaults.cpp`, full-strict proofs force midpoints on and
+integer and real infinity off. The pilot's virtual-term options are
+diagnostics for ordinary solving. A useful alternative must run with
+proofs and use the existing arithmetic and instantiation derivations.

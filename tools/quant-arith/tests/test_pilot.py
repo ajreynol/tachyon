@@ -40,7 +40,7 @@ class PilotTest(unittest.TestCase):
                    '; (exists\n(set-info :source |(forall|)\n(set-info :notes "(exists")'))
         out = self.root / "staged"
         with contextlib.redirect_stdout(io.StringIO()):
-            cohort.stage(self.root, out)
+            cohort.stage(self.root, out, include_all=True)
         rows = (out / "manifest.tsv").read_text().splitlines()
         self.assertEqual(len(rows), 3)
         self.assertEqual(rows[0].split()[0], rows[1].split()[0])
@@ -50,7 +50,16 @@ class PilotTest(unittest.TestCase):
             self.assertEqual(digest, hashlib.sha256((self.root / name).read_bytes()).hexdigest())
             self.assertEqual(split, "holdout" if int(digest, 16) % 5 == 0 else "dev")
             self.assertTrue((out / split / name).samefile(self.root / name))
+            self.assertTrue((out / "all" / name).samefile(self.root / name))
             self.assertEqual(compare.cohort(out / "manifest.tsv", split)[name], status)
+        self.assertEqual(len(compare.cohort(out / "manifest.tsv", "all")), 3)
+
+    def test_all_validates_both_splits(self):
+        entry = "LRA/f/a.smt2\tunsat\t" + "a" * 64 + "\n"
+        for group in ("holdout", "misspelled"):
+            manifest = self.write("manifest.tsv", "dev\t" + entry + group + "\t" + entry)
+            with self.assertRaises(ValueError):
+                compare.cohort(manifest, "all")
 
     def test_multiple_queries_or_options_require_review(self):
         for extra in ("(check-sat)", "(set-option :foo true)"):
@@ -66,6 +75,15 @@ class PilotTest(unittest.TestCase):
         rows = compare.compare(names, [compare.read(p, names) for p in (base, other)], 3)
         self.assertEqual(rows[0][-1], Decimal("6.50"))
         self.assertEqual(rows[1], ("LIA", 1, 2, 1, 0, 1, 1, 0, 1, 1, Decimal("1.25"), Decimal("7.25")))
+
+    def test_paired_time_uses_the_common_solves_for_each_comparison(self):
+        names = {"LRA/f/a.smt2": "sat", "LRA/f/b.smt2": "unsat"}
+        a, b = names
+        base = {a: ("sat", 2), b: ("unsat", 1)}
+        left = {a: ("unknown", 1), b: ("unsat", 2)}
+        right = {a: ("sat", 1), b: ("timeout", 0)}
+        rows = compare.compare(names, [base, left, right], 3, paired=True)
+        self.assertEqual([row[-3:] for row in rows], [(2, 3, 3), (1, 1, 2), (1, 2, 1)])
 
     def test_no_silent_drops_or_wrong_answers(self):
         names = {"LRA/f/a.smt2": "sat"}

@@ -4,6 +4,8 @@
 | --- | --- | --- |
 | [2026-12-17](2026-12-17-pilot.md) | When does nested elimination help? | Fixed split, repeated default, four option probes, two private branches and a longer holdout comparison |
 | [2026-12-17](2026-12-17-proofs.md) | What happens when proofs are requested? | Source audit and 15 CPC checks of the original proof path |
+| [2026-12-17](2026-12-17-baselines.md) | What does unmodified cvc5 solve at 30 seconds? | Both modes on 2,834 inputs, matched times and 1,531 verified CPC proofs |
+| [2026-12-17](2026-12-17-screen.md) | Can we improve proof-enabled search locally? | Counters and repeated option probes for CEGQI and ITE lifting |
 
 Append a dated record per investigation. Include the input manifest and split,
 host, binary hashes, revisions, flags, job names, timeout, concurrency, scoring

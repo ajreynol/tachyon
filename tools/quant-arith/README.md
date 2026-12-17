@@ -13,8 +13,9 @@ The [directions](docs/directions.md) explain the hypotheses. The
 Use single-query SMT-LIB inputs with actual quantifiers and the exact
 declarations `LIA` and `LRA`. Keep these logics separate. Verification workloads
 in [heuresis](../heuresis/README.md) have their own set, controls and goals.
-Here the sole performance reference is the unmodified cvc5 parent with
-`-q`. No Verus flags or external solver enter the score.
+Compare every branch to its unmodified cvc5 parent in the same mode.
+Use `-q` for ordinary solving and `-q --produce-proofs` for proof-enabled
+solving. No Verus flags or external solver enter the score.
 
 The [first snapshot](docs/ledger/2026-12-17-pilot.md) has 415 LIA and 2,419
 LRA inputs. Compare solved counts, new solves, lost solves, and PAR2 by logic
@@ -49,7 +50,10 @@ original inputs with the pinned signature. Record failures, timeouts and
 whether the changed algorithm actually ran. A fallback to the existing
 proof-producing path can preserve support. Report any speedup confined to
 ordinary solving separately. The [pilot check](docs/ledger/2026-12-17-proofs.md)
-illustrates this distinction.
+illustrates this distinction. The [full baselines](docs/ledger/2026-12-17-baselines.md)
+measure solving first and replay the proof-enabled run's unsatisfiable
+answers separately. Use [check_cpc.py](reports/check_cpc.py) to repeat the
+replay. Count only complete proofs checked against the original inputs.
 
 **A change to Cpc needs exceptional justification.** Before proposing it,
 document the exact missing proof obligation, why existing rules or
@@ -72,7 +76,8 @@ for review. Keep autonomous experiments within the existing signature.
    toolchain and dependencies.
 3. Screen on the development split at three seconds. Run jobs serially.
    Use a fresh default when the base or conditions change and repeat a
-   control near close decisions. Check full path coverage, known answers,
+   control near close decisions. Use `compare.py --paired` to compare CPU
+   time on common solves. Check full path coverage, known answers,
    disagreements and error sidecars before ranking. Investigate failures
    immediately. A timeout rescue with unknown reference status needs checking.
 4. Check proof production and inspect regressions before advancing a branch.

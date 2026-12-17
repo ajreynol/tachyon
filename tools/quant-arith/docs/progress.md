@@ -5,13 +5,44 @@ selecting nested quantifier elimination for chains of single-variable
 blocks gained 15 LRA solves and lost one on 459 held-out inputs at 30 s.
 Fourteen gains came from one generator. LIA was already solved completely.
 
-**Proof status.** All timings and solve counts below use ordinary solving.
-Both branches use the original algorithm when proofs are requested. In the
-[five-input check](ledger/2026-12-17-proofs.md), both produced identical
+**Proof status.** Both pilot branches use the original algorithm when
+proofs are requested. In the [five-input check](ledger/2026-12-17-proofs.md),
+both produced identical
 CPC proofs to default and Ethos verified all 15 derivations against the
-inputs. No proof-enabled speedup has been demonstrated.
+inputs. Neither branch has shown a proof-enabled speedup.
 
-## Unmodified cvc5
+## Full 30-second baselines
+
+On the [combined regression set](ledger/2026-12-17-baselines.md),
+unmodified cvc5 `7499df5118` solved exactly the same cases in both modes.
+The times are user CPU seconds summed over those solves. Separate Ethos
+replays verified every unsat answer with the existing Cpc signature.
+
+| Logic | Solved in both modes | Default CPU s | With proofs CPU s | Verified CPC |
+| --- | ---: | ---: | ---: | ---: |
+| LIA | 415/415 | 78.87 | 109.52 | 266/266 |
+| LRA | 1,853/2,419 | 685.00 | 756.66 | 1,265/1,265 |
+
+Optimize LIA time on `psyco`, which accounts for 104.71 of 109.52
+proof-enabled seconds. Prioritize LRA solve count on Monniaux, which
+accounts for 548 of 566 timeouts. Check the other families for losses.
+
+## Proof-enabled development at three seconds
+
+The [two passes](ledger/2026-12-17-screen.md) used opposite job orders.
+Default solved all 325 LIA inputs in 86.31 and 87.19 CPU seconds and
+1,445 and 1,446 of 1,960 LRA inputs. Every unsat input from each
+configuration has a verified CPC replay with that setting.
+
+- **LIA** · Disabling ITE lifting saved 2.4% and 3.5% with all cases
+  still solved. Test a [selective rewrite](directions.md#cost-of-integer-instantiations)
+  and check the full LIA set. No LRA gains repeated.
+- **LRA** · Allowing all active parents had 11 repeatable gains and
+  12 repeatable losses. Nine gains time out even at 30 seconds on
+  default. Investigate [selective scheduling](directions.md#scheduling-ordinary-instantiations)
+  before considering a change to the filter.
+
+## Ordinary pilot controls
 
 Each row measures the same default command (`-q`) on a fixed snapshot,
 split and wall limit. Keep different protocols separate. PAR2 is the sum
