@@ -32,6 +32,11 @@ results for each logic.
 Use Tachyon's [shared launcher](../../docs/job-launcher.md) with the
 [configs](../../job_launcher/configs) for the chosen track. Verus uses
 `quant-*` with `QUANT_DIR`. Quant-arith uses `qa-*` with `QARITH_DIR`.
+Write solve results and error files to `~/analysis/ai-data/` on the
+benchmark host. For runs outside the launcher, use the solve drivers in
+`~/bin/heuresis/` so they use the same directory. Retrieve a run with
+`job_launcher/fetch JOB_NAME`.
+
 Keep comparisons within the same track, corpus, timeout and proof mode.
 Record the revisions and commands in that track's dated ledger, then update
 its progress and queue. Follow the shared

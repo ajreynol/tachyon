@@ -15,7 +15,7 @@ investigation, and a run long enough for the question to mean anything.
 
 **S11, first.** The wrappers in
 [`job_launcher/host/`](../../../../../job_launcher/host) now append the first line
-of unexpected output to `~/analysis/data/errors-<script>-<name>.txt`. The
+of unexpected output to `~/analysis/ai-data/errors-<script>-<name>.txt`. The
 result token is deliberately unchanged: [`gap`](../../reports/gap) has a fixed column list
 (`solved`, `sat`, `unsat`, `unknown`, `timeout`, `error`), so a token such as
 `error-segfault` would be counted in no column at all and the benchmark would
@@ -50,7 +50,7 @@ unknown, 29 timeout, zero benchmarks differing in either direction, PAR2 within
 | **error (segfault)** | **2** |
 | timeout | 279 |
 
-The failure sidecar `~/analysis/data/errors-cvc5_solve.sh-quant-091726-u-ssc-best-t300.txt`
+The failure sidecar `~/analysis/ai-data/errors-cvc5_solve.sh-quant-091726-u-ssc-best-t300.txt`
 contains two failures, summarized here by category:
 
 | benchmark suffix | failure category |

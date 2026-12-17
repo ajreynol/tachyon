@@ -126,6 +126,6 @@ ulimit -c 0
 ulimit -f 524288
 job=qa-121726-produce-all30
 python3 baseline-tools/check_cpc.py --split all --workers 12 --timeout 30 \
-  manifest.tsv all ~/analysis/data/results-cvc5_solve.sh-$job.txt cpc-repeat \
+  manifest.tsv all ~/analysis/ai-data/results-cvc5_solve.sh-$job.txt cpc-repeat \
   ~/analysis/binaries/qa-7499df5118-$job ~/bin/ethos solver/proofs/eo/cpc/Cpc.eo
 ```

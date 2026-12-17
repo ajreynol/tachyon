@@ -53,6 +53,64 @@ sys.exit(int(os.environ.get('SSH_EXIT', '0')))
     def ssh_calls(self):
         return [json.loads(line) for line in (self.root / "ssh.jsonl").read_text().splitlines()]
 
+    def test_solve_drivers_write_to_the_directory_submit_checks(self):
+        self.mock_submit_host()
+        self.env["HOME"] = str(self.root)
+        host = self.bin / "heuresis"
+        host.mkdir()
+        (host / "heuresis.conf").write_text("JOBS=1\n")
+        (self.root / "analysis/binaries").mkdir(parents=True)
+        self.script(self.bin / "strip", "#!/bin/bash\nexit 0\n")
+        self.script(self.bin / "parallel", """#!/bin/bash
+echo './case.smt2'
+echo 'failure' >> "$HEURESIS_ERRLOG"
+""")
+        for solver in ("cvc5", "z3"):
+            with self.subTest(solver=solver):
+                wrapper = solver + "_solve.sh"
+                self.script(self.bin / solver, "#!/bin/bash\necho scm\n")
+                self.script(self.bin / wrapper, "#!/bin/bash\nexit 0\n")
+                config = self.root / "run.conf"
+                driver = "solve_dir_rec_par_" + solver
+                config.write_text(f"COMMENT=trial\nDIR=$QUANT_DIR\nNAME=trial\n"
+                                  f"DRIVER={driver}\nBINARY={solver}\nSCRIPT={wrapper}\n")
+                out = f"analysis/ai-data/results-{wrapper}-trial.txt"
+                check = self.command("submit", "-n", str(config))
+                self.assertEqual(check.returncode, 0, check.stderr)
+                self.assertIn("~/" + out, check.stdout)
+                self.assertIn("$HOME/" + out, self.ssh_calls()[-1][-1])
+                result = self.command("host/" + driver, solver, wrapper, "trial")
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertIn("save ~/" + out, result.stdout)
+                self.assertEqual((self.root / out).read_text(), "./case.smt2\n")
+                err = self.root / f"analysis/ai-data/errors-{wrapper}-trial.txt"
+                self.assertEqual(err.read_text(), "failure\n")
+                self.assertFalse((self.root / "analysis/data").exists())
+
+    def test_fetch_prefers_ai_job_and_keeps_legacy_fallback(self):
+        self.script(self.bin / "ssh", "#!/bin/bash\nshift 2\nexec \"$@\"\n")
+        self.script(self.bin / "scp", """#!/bin/bash
+source=${@: -2:1}
+cp "${source#*:}" "${@: -1}"
+""")
+        for directory in ("analysis/data", "analysis/ai-data", "analysis/stats"):
+            (self.root / directory).mkdir(parents=True)
+        for prefix, contents in (("data", "old"), ("ai-data", "new")):
+            d = self.root / "analysis" / prefix
+            (d / "results-cvc5-trial.txt").write_text(contents)
+            (d / "errors-cvc5-trial.txt").write_text("old error" if prefix == "data" else "")
+        (self.root / "analysis/data/results-z3-legacy.txt").write_text("previous")
+        (self.root / "analysis/ai-data/errors-z3-run.txt").write_text("failure")
+        (self.root / "analysis/stats/stats-cvc5-trial.txt").write_text("stats")
+        result = self.command("fetch", "trial", "legacy", "run")
+        self.assertEqual(result.returncode, 0, result.stderr)
+        dest = self.root / "scratch/results"
+        self.assertEqual((dest / "results-cvc5-trial.txt").read_text(), "new")
+        self.assertFalse((dest / "errors-cvc5-trial.txt").exists())
+        self.assertEqual((dest / "results-z3-legacy.txt").read_text(), "previous")
+        self.assertEqual((dest / "errors-z3-run.txt").read_text(), "failure")
+        self.assertEqual((dest / "stats-cvc5-trial.txt").read_text(), "stats")
+
     def test_config_resolution_preserves_local_files_and_option_values(self):
         self.mock_submit_host()
         name = "quant-cvc5.conf"

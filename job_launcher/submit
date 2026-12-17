@@ -279,13 +279,14 @@ for CONF in "${CONFS[@]}"; do
     T=${TIMEOUT:+-t $TIMEOUT}
     case "$DRIVER" in
       solve_dir_rec_par_cvc5_logic)
+        # External driver in ~/bin, outside the Heuresis deployment.
         [ -n "$BENCH" ] && [ -n "$SCRIPT" ] || die "$DRIVER needs BENCH and SCRIPT"
         CMD="$DRIVER $T $BENCH $BINARY $SCRIPT $NAME $OPTS"
         OUT="analysis/data/results-$SCRIPT-$NAME.txt" ;;
       solve_dir_rec_par_cvc5|solve_dir_rec_par_z3)
         [ -n "$SCRIPT" ] || die "$DRIVER needs SCRIPT"
         CMD="$DRIVER $T $BINARY $SCRIPT $NAME $OPTS"
-        OUT="analysis/data/results-$SCRIPT-$NAME.txt" ;;
+        OUT="analysis/ai-data/results-$SCRIPT-$NAME.txt" ;;
       stats_dir_rec_par_cvc5)
         CMD="$DRIVER $T $BINARY $NAME $OPTS"
         OUT="analysis/stats/stats-$BINARY-$NAME.txt" ;;

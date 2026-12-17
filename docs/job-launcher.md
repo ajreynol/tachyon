@@ -23,7 +23,10 @@ is machine-local. Set `JOBS` in it at least. Re-run `deploy` after changing
 anything in [`host/`](../job_launcher/host).
 
 The host also needs GNU `parallel`, `timeout` and `strip` on its `PATH`, and
-the directories `~/analysis/data`, `~/analysis/stats` and `~/analysis/binaries`.
+the directories `~/analysis/stats` and `~/analysis/binaries`. The Heuresis
+solve drivers create `~/analysis/ai-data/` on first use. Redeploy both
+drivers on older hosts before submitting jobs so the output path matches
+the launcher's overwrite check.
 
 ## What is where
 
@@ -56,7 +59,11 @@ with `PATH=$HOME/bin/heuresis:$HOME/bin:$PATH`, so the drivers and wrappers a
 job uses are the ones from the latest deployment. Redeploy after host-script
 changes and record that revision when recording an experiment. A
 driver benchmarks its working directory (`find -name '*.smt2'`), runs
-`parallel -j$JOBS`, and writes one results file to `~/analysis/`.
+`parallel -j$JOBS`, and writes results and failure details to
+`~/analysis/ai-data/{results,errors}-SCRIPT-NAME.txt`. For direct runs,
+use the drivers in `~/bin/heuresis/`. The host's own drivers in `~/bin/`,
+including the external `solve_dir_rec_par_cvc5_logic`, keep their own
+output locations.
 
 The wrappers take everything as explicit arguments, so a run is fully
 described by its command line and nothing is read from the host's environment.
@@ -117,8 +124,10 @@ command does is the one who has not configured it yet.
 job_launcher/fetch -d scratch/results quant-091526-u-ss-stats
 ```
 
-`fetch [-H HOST] [-d DIR] NAME...` copies matching result files from
-`~/analysis/data/` and files or directories from `~/analysis/stats/`. It defaults
+`fetch [-H HOST] [-d DIR] NAME...` copies results and nonempty error files
+from `~/analysis/ai-data/` and files or directories from `~/analysis/stats/`.
+For jobs absent from `ai-data/`, it also looks in `~/analysis/data/`.
+Both files for a solve job come from the same directory. It defaults
 to `DEFAULT_HOST` and ignored `scratch/results/`, needs only the site file,
 and never changes the host. Listing and copy failures return nonzero; no
 matching files is reported separately. Its argument checks, like every

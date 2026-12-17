@@ -15,9 +15,9 @@ are appended to the [current-main entry](../../docs/ledger/2026-09-16-rebased-eq
 and [eager-instantiation entry](../../docs/ledger/2026-09-16-bounded-eager-instantiation.md#retention-update--2026-09-21).
 
 Raw `results-*.txt`, `stats-*.txt`, `stats-*-processed.txt` and `errors-*.txt`
-are never tracked. Results and error sidecars live in `~/analysis/data/` on
-the execution host; statistics and proof summaries live in `~/analysis/stats/`.
-Use the host and job name in the launch log and ledger to retrieve them:
+are never tracked. Results and error sidecars live in `~/analysis/ai-data/` on
+the execution host. Statistics and proof summaries live in `~/analysis/stats/`.
+Use the host and job name in the launch log or ledger to retrieve them.
 
 ```bash
 job_launcher/fetch -d scratch/results JOB_NAME

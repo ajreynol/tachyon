@@ -21,8 +21,13 @@ shift
 TEST=$1
 shift
 
+# Keep Heuresis runs separate from the host's other benchmark jobs.
+OUTDIR=analysis/ai-data
+mkdir -p "$HOME/$OUTDIR" || exit 1
+RESULT="$OUTDIR/results-$SCRIPT-$TEST.txt"
+
 echo "==============================================="
-echo "Run with binary $BINARY, options $@, timeout $TIMEOUT, save ~/analysis/data/results-$SCRIPT-$TEST.txt"
+echo "Run with binary $BINARY, options $@, timeout $TIMEOUT, save ~/$RESULT"
 # debug scm
 $BINARY --show-config | grep scm
 echo "==============================================="
@@ -44,8 +49,8 @@ echo "Per-benchmark command: $WRAP BENCH $@"
 
 # Where the wrappers record why a benchmark failed.  One line per failure;
 # absent or empty means nothing failed.
-export HEURESIS_ERRLOG=$HOME/analysis/data/errors-$SCRIPT-$TEST.txt
-: > "$HEURESIS_ERRLOG"
+export HEURESIS_ERRLOG="$HOME/$OUTDIR/errors-$SCRIPT-$TEST.txt"
+: > "$HEURESIS_ERRLOG" || exit 1
 
 find -name "*.smt2" > tmp.txt
 
@@ -56,6 +61,6 @@ parallel \
   --bar \
   -a tmp.txt \
   -j$JOBS \
-  "echo {}; benchmark_binary $TIMEOUT $WRAP {} $@" > ~/analysis/data/results-$SCRIPT-$TEST.txt
+  "echo {}; benchmark_binary $TIMEOUT $WRAP {} $@" > "$HOME/$RESULT"
 
 rm tmp.txt

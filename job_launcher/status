@@ -41,7 +41,7 @@ if tmux has-session -t "$SESSION" 2>/dev/null; then
   tmux list-windows -t "$SESSION" -F '#I #W' | while read -r IDX NAME; do
     # Scrollback of the window: the driver header gives the output file and
     # the benchmark count; the last line is parallel's progress bar.
-    CAP=$(tmux capture-pane -p -S -32768 -t "$SESSION:$IDX" 2>/dev/null || true)
+    CAP=$(tmux capture-pane -p -J -S -32768 -t "$SESSION:$IDX" 2>/dev/null || true)
     TOT=$(echo "$CAP" | sed -n 's/^Num benchmarks: *//p' | tail -1)
     OUTF=$(echo "$CAP" | sed -n 's/.*, save \([^ ]*\.txt\).*/\1/p' | tail -1)
     LINE="window $IDX '$NAME'"
@@ -65,8 +65,10 @@ else
 fi
 echo "== driver processes"
 pgrep -fa '(solve|stats)_dir_rec' 2>/dev/null | grep -v pgrep || echo "(none)"
-echo "== newest results"
-ls -t ~/analysis/data 2>/dev/null | head -3 | while read -r f; do
-  echo "  $f  ($(grep -c '^\./' ~/analysis/data/"$f") benchmarks, $(date -r ~/analysis/data/"$f" '+%m-%d %H:%M'))"
+dir=analysis/ai-data
+[ -d "$HOME/$dir" ] || dir=analysis/data
+echo "== newest results in ~/$dir"
+ls -t "$HOME/$dir"/results-*.txt 2>/dev/null | head -3 | while read -r f; do
+  echo "  ${f##*/}  ($(grep -c '^\./' "$f") benchmarks, $(date -r "$f" '+%m-%d %H:%M'))"
 done
 REMOTE
