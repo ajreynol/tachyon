@@ -25,7 +25,7 @@ done
 BENCH=$1
 
 # Why a failure happened is recorded to $HEURESIS_ERRLOG when the drivers set
-# it.  It deliberately does NOT go into the result token: tools/heuresis/gap
+# it.  Keep it out of the result token.  tools/heuresis/verus/reports/gap
 # has a fixed column list (solved/sat/unsat/unknown/timeout/error), so a token
 # like "error-segfault" would be counted in no column and the benchmark would
 # quietly leave the accounting.  The token stays "error"; the reason goes here.

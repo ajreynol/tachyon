@@ -3,7 +3,7 @@
 # binary's branch@commit, and for blocking builds/regressions the verdict).
 # Appended by job_launcher/submit, which copies what the launcher's submit wrote to its own
 # log during the call.  Tracked on purpose: it is the experimental record that
-# tools/heuresis/ledger/ cites.  Do not edit entries by hand.
+# both Heuresis tracks cite in their ledgers.  Do not edit entries by hand.
 # 2026-09-14 16:45 [dev1:~/benchmarks/quant-07-25] (quant-z3.conf)
 # queued 1/3 in window quant-091426
 # heuresis baseline: z3 on the set

@@ -74,8 +74,17 @@ DRIVER=solve_dir_rec_par_cvc5
 OPTS="-q --user-pat=strict --no-cbqi --sat-solver=cadical"
 ```
 
-`HOST` is left unset, so `DEFAULT_HOST` from the site file applies. The naming
-table `set_prefix` keys on `"$QUANT_DIR"` for the same reason.
+`HOST` is left unset, so `DEFAULT_HOST` from the site file applies.
+For [Heuresis](../tools/heuresis/README.md), `set_prefix` uses the corpus
+directory to distinguish the tracks. Keep the two directories distinct.
+
+| Track | Configs | Site variable | Job prefix |
+| --- | --- | --- | --- |
+| [Verus](../tools/heuresis/verus/README.md) | [`quant-*`](../job_launcher/configs/quant-cvc5.conf) | `QUANT_DIR` | `quant` |
+| [Quantified arithmetic](../tools/heuresis/quant-arith/README.md) | [`qa-*`](../job_launcher/configs/qa-default.conf) | `QARITH_DIR` | `qa` |
+
+Both tracks use the same host scripts in `~/bin/heuresis`.
+
 `job_launcher/checks` checks unquoted `DIR=/...` and `DIR=~/...` assignments. Its identity scan uses
 literal matches for the current username, home-directory basename, Git email
 local part, and the site's host, repository basename and build binary. Public

@@ -11,12 +11,17 @@ Solver implementations are maintained elsewhere. Keep experiments
 inside their research directory, personal settings in ignored `site.conf`,
 and transient output under ignored `scratch/`.
 
-**A research project normally keeps three directories**: `docs/` for
-everything written, including its dated ledger; `reports/` for what it
-publishes, including the programs that build it and the data they read; and
-`tests/`. Anything else is a directory the shared layout has no purpose for,
-and the ecosystem's tooling audit reports it as unregistered until somebody
-records what it is.
+**Research layout.** Keep the charter in `README.md`, the investigation
+and its dated ledger in `docs/`, analysis programs and retained evidence in
+`reports/`, and local checks in `tests/`.
+
+[Heuresis](../tools/heuresis/README.md) uses this layout once per track.
+Keep Verus work under [`verus/`](../tools/heuresis/verus/) and quantified
+LIA and LRA work under [`quant-arith/`](../tools/heuresis/quant-arith/).
+Each track maintains its own progress, directions, queue and ledger.
+The shared [site entry point](../tools/heuresis/reports/build) publishes
+the Verus report. See the [site guide](site.md) for the build contract.
+
 The human-requested exception for metagraphe is `rewrite_db/` for its curated
 rewrite records, generated Markdown view, and reporting/update policy, with
 `scripts/` for validation, rendering, and the adapter to pinned koine tools.
@@ -86,9 +91,9 @@ This is the local definition of the `checks / tooling` CI job:
    and scan public files for local identity.
    The launch log, the research ledgers and the retained report data are
    exempt from that identity scan.
-3. Run unittest discovery in `tests/` and `stats_profiler/tests/`, and in each
-   `tools/*/tests/` directory that holds any. Launcher tests use local
-   stand-ins; nothing contacts a host or starts a benchmark job.
+3. Run unittest discovery in `tests/` and `stats_profiler/tests/`, and in
+   each project (`tools/*/tests/`) and track (`tools/*/*/tests/`) with
+   tests. Launcher tests use local stand-ins and run offline.
 
 **One of those cases is about the interpreter rather than this code.** Every
 program here must parse on Python 3.9, which is what CI pins and what the tool
@@ -144,7 +149,7 @@ accepts this repository's four-field discussion format, which the shared policy
 defines and which omits a `Status` field. The policy says a child project uses
 its parent's discussion channel and keeps its own candidate feedback in a ledger
 under a name of its own, which is where heuresis's
-[upstream questions](../tools/heuresis/docs/upstream-questions.md) sit. It no
+[upstream questions](../tools/heuresis/verus/docs/upstream-questions.md) sit. It no
 longer asks a member's maintenance note to link the
 [ecosystem's human-maintainer list](https://github.com/ajreynol/kanon/blob/main/docs/policy.md#human-maintainers),
 and says a README must not present that list as its own maintainer roster, so
@@ -179,7 +184,7 @@ removed topics in Git history.
 **A child project opens no topic and answers none**: what one of them needs from
 another project is asked for there, in tachyon's voice, and what it would tell
 the project it investigates waits in a ledger of its own — heuresis's
-[upstream questions](../tools/heuresis/docs/upstream-questions.md) is the one in
+[upstream questions](../tools/heuresis/verus/docs/upstream-questions.md) is the one in
 use — until a person carries it.
 
 Fix failures before completing maintenance. If a gate cannot be satisfied,

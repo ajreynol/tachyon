@@ -24,7 +24,7 @@ PUBLIC=$( { git ls-files; git ls-files --others --exclude-standard; } | sort -u 
 # ledgers and the retained report data name the host and the binaries on
 # purpose, because a result that does not say where and with what it was
 # produced is not a record.
-RECORDS='^(job_launcher/log\.txt|tools/[^/]+/docs/ledger/|tools/[^/]+/reports/data/)'
+RECORDS='^(job_launcher/log\.txt|tools/[^/]+/([^/]+/)?(docs/ledger/|reports/data/))'
 PUBLIC_NONRECORD=$(echo "$PUBLIC" | grep -vE "$RECORDS")
 
 # ---- 1. every script parses -------------------------------------------------

@@ -22,8 +22,9 @@ def main():
         return result.returncode
     # A child with a tests directory and nothing in it is not a failure, and
     # `unittest discover` finding no test exits 5 from Python 3.12 on.
-    suites += [str(path.relative_to(ROOT)) for path in sorted((ROOT / "tools").glob("*/tests"))
-               if path.is_dir() and any(path.glob("test_*.py"))]
+    for pattern in ("tools/*/tests", "tools/*/*/tests"):
+        suites += [str(path.relative_to(ROOT)) for path in sorted(ROOT.glob(pattern))
+                   if path.is_dir() and any(path.glob("test_*.py"))]
     for path in suites:
         print(f"check: {path}", flush=True)
         # Separate discovery processes let isolated children use their own module names.

@@ -159,17 +159,17 @@ solving the problem, measured in time and memory.
 
 Tachyon's evidence supplies the experimental discipline and concrete cautions:
 
-- Heuresis's [baseline caveats](../heuresis/docs/ledger/2026-09-15-baseline-caveats.md)
+- Heuresis's [baseline caveats](../heuresis/verus/docs/ledger/2026-09-15-baseline-caveats.md)
   show how an implicit SAT-backend choice and an incomplete option list can
   change a comparison. Elaphros records effective settings as well as requested
   ones, especially when enabling proofs changes what the solver can use.
-- Its [attribution experiment](../heuresis/docs/ledger/2026-09-15-attribution-stats.md)
+- Its [attribution experiment](../heuresis/verus/docs/ledger/2026-09-15-attribution-stats.md)
   demonstrates profiles guiding a focused search, while explicitly identifying
   missing attribution. The same entry records empty processed proof-summary
   headings. Such a summary is not evidence that a proof was produced.
 - Tachyon's [solve wrapper](../../job_launcher/host/cvc5_solve.sh) accepts but
   ignores its signature and checker arguments. Its
-  [recorded launcher run](../heuresis/docs/ledger/2026-09-17-self-contained-launcher-and-current-main.md)
+  [recorded launcher run](../heuresis/verus/docs/ledger/2026-09-17-self-contained-launcher-and-current-main.md)
   documents that limitation. Those arguments do not establish proof generation
   or validation, and the recorded solving results are not an elaphros baseline.
 - The [profiler guide](../../docs/stats-profiler.md#choosing-a-partition)

@@ -66,7 +66,9 @@ class ProjectTests(unittest.TestCase):
 
     def test_this_repository_lists_its_own_projects(self):
         found = site.projects(ROOT / "README.md", "https://example.invalid/repo")
-        self.assertIn("heuresis", [project["name"] for project in found])
+        names = [project["name"] for project in found]
+        self.assertIn("heuresis", names)
+        self.assertNotIn("quant-arith", names)
         for project in found:
             with self.subTest(project=project["name"]):
                 self.assertTrue((ROOT / "tools" / project["name"]).is_dir())
@@ -132,6 +134,16 @@ class BuildTests(unittest.TestCase):
         self.assertIn('href="heuresis/index.html"', page)
         self.assertIn(published["heuresis"]["headline"][0]["value"], page)
         self.assertEqual(re.findall(r"__[A-Z_]+__", page), [], "an unreplaced template placeholder")
+
+    def test_heuresis_keeps_the_verus_pages_and_links_both_tracks(self):
+        self.build()
+        for name in ("index.html", "queue.html"):
+            page = (self.out / "heuresis" / name).read_text()
+            for path in ("README.md", "verus/README.md", "verus/docs/directions.md",
+                         "quant-arith/docs/progress.md"):
+                with self.subTest(page=name, path=path):
+                    self.assertTrue((ROOT / "tools/heuresis" / path).is_file())
+                    self.assertIn(f"/blob/main/tools/heuresis/{path}", page)
 
     def test_every_project_is_listed_whether_or_not_it_publishes(self):
         self.build()

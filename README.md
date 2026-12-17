@@ -16,9 +16,12 @@ this repository's discovery work.
 | project | question |
 | --- | --- |
 | [elaphros](tools/elaphros/README.md) | What does producing a proof cost cvc5, and where does that cost go? |
-| [heuresis](tools/heuresis/README.md) | What do quantified benchmarks where z3 is much faster reveal about cvc5? |
+| [heuresis](tools/heuresis/README.md) | Where can cvc5 improve on quantified formulas in Verus and in linear arithmetic? |
 | [metagraphe](tools/metagraphe/README.md) | Which useful string and bit-vector rewrites is cvc5 missing? |
-| [quant-arith](tools/quant-arith/README.md) | Can experimental cvc5 branches beat default on quantified LIA and LRA? |
+
+Heuresis has two tracks. [Verus](tools/heuresis/verus/README.md) investigates
+the gap to z3 on verification benchmarks. [Quantified linear arithmetic](tools/heuresis/quant-arith/README.md)
+tests proof-preserving cvc5 changes against default on quantified LIA and LRA.
 
 Metagraphe's [rewrite database](tools/metagraphe/rewrite_db/README.md) holds
 the candidates, RARE drafts, and evidence from two kinds of source: its first
@@ -37,10 +40,8 @@ It launches an agent to investigate `ajr-cvc5` versus `z3noodler`; use `--help`
 for agent selection or `--show-prompt` to preview without launching.
 The [usage guide](tools/metagraphe/docs/benchmark-prompt.md) covers paths and limits.
 
-Each project owns its charter, priorities and evidence. Its README records the
-current findings and links to its investigation; the shared tools supply the
-measurements. Research lives under [`tools/`](tools), with a charter, a queue
-and the evidence in each project's directory.
+Each project under [`tools/`](tools) links to its investigations from its
+README. Each investigation has its own charter, priorities and evidence.
 
 Two shared tools support the investigations, and each has a guide.
 [`job_launcher/`](job_launcher) validates and launches remote experiments using

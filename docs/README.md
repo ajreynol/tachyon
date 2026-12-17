@@ -6,6 +6,8 @@ shared tools and how to maintain them. Each research project under
 
 | document | purpose |
 | --- | --- |
+| [Heuresis](../tools/heuresis/README.md) / [Verus](../tools/heuresis/verus/docs/README.md) | The measured gap to z3 on Verus, ranked directions and experiment ledger. |
+| [Heuresis](../tools/heuresis/README.md) / [quant-arith](../tools/heuresis/quant-arith/docs/README.md) | Proof-preserving cvc5 experiments against default on quantified LIA and LRA. |
 | [github-issues-rewrites.md](github-issues-rewrites.md) | Metagraphe's cvc5 issue survey, ranked rewrite candidates, RARE drafts, and implementation handoff. |
 | [Metagraphe rewrite database](../tools/metagraphe/rewrite_db/README.md) | Structured filings, update and reporting policy, and the experience log. |
 | [active-dev-branches.md](active-dev-branches.md) | Shared across the research projects: every `ajreynol/cvc5` branch a proposal names, the cvc5 commit it carries, whether it compiles, and the procedure for an update pass. |

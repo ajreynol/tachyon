@@ -22,12 +22,12 @@ usual address.
 | page | built from |
 | --- | --- |
 | the index | the [front page](../README.md)'s research-project table, and each project's report description |
-| [`heuresis/`](../tools/heuresis/reports/build) | the gap lists retained beside the builder in [`reports/data/`](../tools/heuresis/reports/data/README.md), the ledger entries that cite them, the protocol and history tables of [`progress.md`](../tools/heuresis/docs/progress.md), and the head of the ranking in [`todo.md`](../tools/heuresis/docs/todo.md) |
-| `heuresis/queue.html` | every section of [`todo.md`](../tools/heuresis/docs/todo.md), the whole register in [`directions.md`](../tools/heuresis/docs/directions.md), and the pull-request record in `progress.md` |
+| [`heuresis/`](../tools/heuresis/reports/build) | the Verus gap lists retained beside the builder in [`reports/data/`](../tools/heuresis/verus/reports/data/README.md), the ledger entries that cite them, the protocol and history tables of [`progress.md`](../tools/heuresis/verus/docs/progress.md), and the head of the ranking in [`todo.md`](../tools/heuresis/verus/docs/todo.md) |
+| `heuresis/queue.html` | every section of [`todo.md`](../tools/heuresis/verus/docs/todo.md), the whole register in [`directions.md`](../tools/heuresis/verus/docs/directions.md), and the pull-request record in `progress.md` |
 | [`elaphros/`](../tools/elaphros/reports/build) | the ranked queue and planning work in [`todo.md`](../tools/elaphros/docs/todo.md), the whole register in [`directions.md`](../tools/elaphros/docs/directions.md), the record in [`progress.md`](../tools/elaphros/docs/progress.md), the evidence index in [`ledger/README.md`](../tools/elaphros/docs/ledger/README.md), and the snapshots in [`reports/data/`](../tools/elaphros/reports/data/README.md) |
 
 **The two projects that publish answer the same two questions the same way.**
-Heuresis and elaphros each report how
+The Verus track of Heuresis and the elaphros project each report how
 many research directions the project has written down, and how many of them its
 queue has ranked — read from `directions.md` and `todo.md`, counted at build
 time, carried in each report's `headline` so both appear on the index card, and
@@ -107,23 +107,23 @@ the index card links to; anything else it writes under `--out` is its own, and
 must be reachable from that page. Heuresis writes two — the gap report and the
 queue beside it.
 
-**A publishing project keeps one directory, `tools/<project>/reports/`**, and
-it holds the whole of what publishing needs: the `build` entry point, the hand-
-maintained templates, any other program that produces the data (heuresis's
-[`gap`](../tools/heuresis/reports/gap)), and the retained `data/` the pages are
-computed from. Written records stay in `docs/`, where the project's own
-documentation index names them. The split is *what we recorded* against *what we
-publish*, and it is also what keeps the ecosystem's
-[tooling audit](https://github.com/ajreynol/kanon/blob/main/tools/stathmos/audits/tooling_audit.py)
-able to describe a publishing child in one row: every other directory it keeps
-is one the shared layout already has a purpose for. A child that keeps something
-else earns a row of its own — metagraphe's `rewrite_db/` is recorded as a
-database rather than a webpage, and its `scripts/` are the commands that read
-and write it.
+**Heuresis has one site entry point for its two research tracks.**
+The [project builder](../tools/heuresis/reports/build) calls the
+[Verus builder](../tools/heuresis/verus/reports/build). The gap report
+and queue keep their existing URLs. Their dates, counts and rankings cover
+Verus only. Both pages link to the
+[quant-arith results](../tools/heuresis/quant-arith/docs/progress.md),
+which use different baselines and are maintained in Markdown.
+
+Keep the builder, templates, analysis programs such as
+[Verus `gap`](../tools/heuresis/verus/reports/gap), and retained `data/`
+together under the relevant project or track's `reports/`. Written records
+stay in the sibling `docs/` directory. See the
+[maintenance guide](maintenance.md) for the research layout.
 
 The page templates — [`scripts/site.html`](../scripts/site.html) for the index,
-[`tools/heuresis/reports/report.html`](../tools/heuresis/reports/report.html) and
-[`queue.html`](../tools/heuresis/reports/queue.html) for heuresis, and
+[`tools/heuresis/verus/reports/report.html`](../tools/heuresis/verus/reports/report.html) and
+[`queue.html`](../tools/heuresis/verus/reports/queue.html) for heuresis, and
 [`tools/elaphros/reports/report.html`](../tools/elaphros/reports/report.html) for elaphros — are
 maintained by hand, with the builders substituting the marked placeholders. The
 gap report is one HTML file with its data embedded: it works offline,
